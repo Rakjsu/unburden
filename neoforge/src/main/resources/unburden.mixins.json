@@ -1,0 +1,35 @@
+{
+  "required": true,
+  "package": "io.github.rakjsu.unburden.mixin",
+  "plugin": "io.github.rakjsu.unburden.Switches",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "RecipeManagerMixin",
+    "ExperienceOrbMixin",
+    "BiomeManagerMixin",
+    "JigsawPlacerMixin",
+    "JigsawPieceMixin",
+    "JigsawFitMixin",
+    "JigsawTemplateMixin",
+    "StateHolderMixin",
+    "BlockStateCacheMixin",
+    "ItemComponentsMixin"
+  ],
+  "client": [
+    "client.ClientLevelTintMixin",
+    "client.BlockTintCacheMixin",
+    "client.ClientLevelAmbientMixin",
+    "client.VeiledEntityMixin",
+    "client.VeiledBlockEntityMixin",
+    "client.VeilLevelMixin",
+    "client.VeilBlockEntityMixin",
+    "client.ModelMultiPartMixin",
+    "client.ModelMultiPartBakedMixin",
+    "client.ModelQuadAccessor",
+    "client.ModelSimpleMixin",
+    "client.ModelNameMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

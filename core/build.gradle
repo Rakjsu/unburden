@@ -1,0 +1,50 @@
+plugins {
+    id 'java-library'
+}
+
+group = 'unburden'
+version = mod_version
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+
+repositories { mavenCentral() }
+
+dependencies {
+    compileOnly 'org.jetbrains:annotations:24.0.1'
+    testCompileOnly 'org.jetbrains:annotations:24.0.1'
+    testImplementation platform('org.junit:junit-bom:5.11.4')
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+    testImplementation 'org.junit.platform:junit-platform-launcher'
+}
+
+jar {
+    // Without this, NeoForge does not load the core as a library.
+    manifest.attributes(
+        'FMLModType': 'LIBRARY',
+        'Automatic-Module-Name': 'unburden.core'
+    )
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.release = 21
+    options.compilerArgs += ['-Xlint:all', '-Xlint:-serial']
+}
+
+test {
+    useJUnitPlatform { excludeTags 'tempo' }
+    systemProperty 'junit.jupiter.execution.parallel.enabled', 'true'
+    systemProperty 'junit.jupiter.execution.parallel.mode.default', 'same_thread'
+    systemProperty 'junit.jupiter.execution.parallel.mode.classes.default', 'concurrent'
+    testLogging { events 'failed'; exceptionFormat 'full' }
+}
+
+// Timing goals run alone: next to the other tests they would measure the computer, not the mod.
+tasks.register('timingTest', Test) {
+    testClassesDirs = sourceSets.test.output.classesDirs
+    classpath = sourceSets.test.runtimeClasspath
+    useJUnitPlatform { includeTags 'tempo' }
+    outputs.upToDateWhen { false }
+    testLogging { events 'failed'; showStandardStreams = true; exceptionFormat 'full' }
+}
+

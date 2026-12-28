@@ -1,0 +1,13 @@
+# Changelog
+
+## 0.3.4
+
+First public release, for NeoForge 1.21.1.
+
+- Recipe lookup by ingredient for crafting and smelting.
+- Faster layout of jigsaw structures, with the same result.
+- Less memory for block states, shapes, models and items.
+- Mobs and block entities behind solid blocks are not drawn.
+- Experience orbs merge and are collected in batches, shared fairly between players standing close together.
+- Less biome work in terrain, colors and ambient effects.
+- Each part can be turned off in `config/unburden.properties`.
