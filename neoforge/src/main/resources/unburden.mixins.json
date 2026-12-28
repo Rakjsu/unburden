@@ -13,7 +13,9 @@
     "JigsawTemplateMixin",
     "StateHolderMixin",
     "BlockStateCacheMixin",
-    "ItemComponentsMixin"
+    "ItemComponentsMixin",
+    "FootingMixin",
+    "NoticeRecipeListMixin"
   ],
   "client": [
     "client.ClientLevelTintMixin",

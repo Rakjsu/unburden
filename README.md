@@ -8,7 +8,7 @@
 
 <p align="center"><b>An optimization mod for NeoForge 1.21.1. It uses less memory and skips work the game does for nothing.</b></p>
 
-It adds no blocks, items or screens. Results stay the same as in the unmodified game, with one deliberate exception: experience orbs merge more, and the total you collect does not change.
+It adds no blocks or items. Results stay the same as in the unmodified game, with one deliberate exception: experience orbs merge more, and the total you collect does not change.
 
 <img src="docs/page/head-jobs.png" width="880" alt="One mod, the job of several">
 
@@ -18,6 +18,8 @@ It adds no blocks, items or screens. Results stay the same as in the unmodified 
 | `structures` | Lays out villages and other jigsaw structures faster, piece for piece the same | Structure Layout Optimizer |
 | `states` `shapes` `models` `items` | Keeps one copy of data the game stores many times | FerriteCore |
 | `hidden` | Skips mobs and block entities behind solid blocks | EntityCulling |
+| `footing` | Finds the block each mob stands on much faster | |
+| `notices` | Less repeated work on each block update, most of all in redstone. Also trims what The Aether and FallingTree repeat | |
 | `experience` | Merges experience orbs and collects them in batches | Clumps |
 | `biomes` `tint` `ambience` | Less biome math in terrain, colors and ambient effects | |
 
@@ -42,6 +44,11 @@ The game's own check still has the last word on every recipe, and the order is t
 <img src="docs/page/head-structures.png" width="880" alt="Same structures, built faster">
 <img src="docs/page/structures.png" width="880" alt="Without: 3,240 ms. With Unburden: 1,365 ms">
 
+<img src="docs/page/head-bases.png" width="880" alt="Lighter bases">
+<img src="docs/page/bases.png" width="880" alt="32 redstone clocks: from 2,876 to 2,124 microseconds per tick. 160 cows: from 3,106 to 2,608">
+
+New in 0.4.0. Part of the redstone gain comes from The Aether and FallingTree, which were in this pack. Without them it is smaller. Hoppers and furnaces barely registered in our tests, so they were left alone.
+
 <img src="docs/page/head-honest.png" width="880" alt="What to expect">
 
 - **It will not raise your frame rate everywhere.** In an ordinary world, with nothing much hidden, we measured no difference. The gain shows in bases full of chests, machines and animals behind walls.
@@ -58,7 +65,9 @@ It works on the client, on the server or on both. Players without it can join a 
 
 <img src="docs/page/head-settings.png" width="880" alt="Settings">
 
-Each part has a line in `config/unburden.properties`. Set it to `false` and restart the game to turn it off. The log says which parts are on and why.
+Open the mod list, pick Unburden and press Config. Each part says what it does and can be turned off, and the screen shows when another mod already does the job. Changes apply after restarting the game.
+
+On a server, edit `config/unburden.properties`: one line per part, `true` or `false`.
 
 <details>
 <summary><b>For mod authors</b></summary>

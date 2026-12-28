@@ -26,6 +26,8 @@ public final class RecipeIndex {
 
     static void forget() { tags++; }
 
+    static int tags() { return tags; }
+
     /** The recipes that can serve this input, in the game's order. {@code all} is the type's list, and it changes when recipes are reloaded. */
     @SuppressWarnings("unchecked")
     public <T> Collection<T> narrow(Object type, Collection<T> all, RecipeInput input) {

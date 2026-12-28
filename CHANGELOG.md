@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.4.0
+
+- Settings screen, opened from the mod list, in English, Portuguese, Spanish, Russian and Chinese.
+- Mobs find the block they stand on much faster.
+- Asking for all recipes of a type no longer copies the whole list.
+- Less repeated work on block updates with The Aether and FallingTree, which shows most in redstone.
+
 ## 0.3.4
 
 First public release, for NeoForge 1.21.1.

@@ -1,0 +1,95 @@
+package io.github.rakjsu.unburden;
+
+import java.io.IOException;
+import java.io.Reader;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.Collection;
+import java.util.EnumSet;
+import java.util.List;
+import java.util.Properties;
+import java.util.Set;
+import net.neoforged.fml.loading.FMLPaths;
+import net.neoforged.fml.loading.LoadingModList;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
+/** One improvement, with its line in the file. Read before the game loads, so a change only counts after restarting. */
+public enum Part {
+    RECIPES("recipes", "RecipeManagerMixin", "fastsuite"),
+    STRUCTURES("structures", "Jigsaw", "structure_layout_optimizer"),
+    HIDDEN("hidden", "client.Veil", "entityculling"),
+    STATES("states", "StateHolderMixin", "ferritecore"),
+    SHAPES("shapes", "BlockStateCacheMixin", "ferritecore"),
+    MODELS("models", "client.Model", "ferritecore"),
+    ITEMS("items", "ItemComponentsMixin", "ferritecore"),
+    EXPERIENCE("experience", "ExperienceOrbMixin", "clumps"),
+    FOOTING("footing", "FootingMixin", null),
+    NOTICES("notices", "Notice", null),
+    BIOMES("biomes", "BiomeManagerMixin", null),
+    TINT("tint", "Tint", null),
+    AMBIENCE("ambience", "ClientLevelAmbientMixin", null);
+
+    private static final Logger LOG = LoggerFactory.getLogger("Unburden");
+    private static final String FILE = "unburden.properties";
+    private static final Set<Part> OFF = EnumSet.noneOf(Part.class);
+
+    public final String key;
+    private final String mixins, rival;
+
+    Part(String key, String mixins, String rival) {
+        this.key = key;
+        this.mixins = mixins;
+        this.rival = rival;
+    }
+
+    /** The id of an installed mod that already does this, or null. Then ours stays out. */
+    public String rival() { return rival != null && LoadingModList.get().getModFileById(rival) != null ? rival : null; }
+
+    /** What the file asks for, even if another mod does the job. */
+    public boolean wanted() { return !OFF.contains(this); }
+
+    /** Reads the file again: it may have been saved since the game started. */
+    public static boolean savedOn(Part p) { return !"false".equalsIgnoreCase(read().getProperty(p.key, "true").trim()); }
+
+    static boolean allows(String mixin) {
+        for (Part p : values()) if (mixin.contains(p.mixins)) return p.wanted() && p.rival() == null;
+        return true;
+    }
+
+    private static Path file() { return FMLPaths.CONFIGDIR.get().resolve(FILE); }
+
+    private static Properties read() {
+        Properties saved = new Properties();
+        try (Reader in = Files.newBufferedReader(file())) {
+            saved.load(in);
+        } catch (IOException | IllegalArgumentException e) {
+            LOG.warn("Could not read {}: everything stays on", FILE, e);
+        }
+        return saved;
+    }
+
+    static void load() {
+        if (!Files.exists(file())) save(List.of());
+        Properties saved = read();
+        for (Part p : values()) {
+            if ("false".equalsIgnoreCase(saved.getProperty(p.key, "true").trim())) OFF.add(p);
+            String rival = p.rival();
+            LOG.info("{}: {}", p.key, !p.wanted() ? "off" : rival == null ? "on" : "off, " + rival + " already does it");
+        }
+    }
+
+    /** Writes the file with these parts off. The running game does not change. */
+    public static boolean save(Collection<Part> off) {
+        StringBuilder text = new StringBuilder("# true = on, false = off. Takes effect after restarting the game.\n");
+        for (Part p : values()) text.append(p.key).append('=').append(!off.contains(p)).append('\n');
+        try {
+            Files.createDirectories(file().getParent());
+            Files.writeString(file(), text);
+            return true;
+        } catch (IOException e) {
+            LOG.warn("Could not write {}", FILE, e);
+            return false;
+        }
+    }
+}
