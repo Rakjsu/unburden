@@ -23,6 +23,8 @@
   "unburden.part.footing.about": "Намного быстрее находит блок под каждым существом.",
   "unburden.part.notices": "Обновления блоков",
   "unburden.part.notices.about": "Меньше повторной работы в редстоуне и некоторых модах.",
+  "unburden.part.unloads": "Выход из мира",
+  "unburden.part.unloads.about": "Исправляет зависание при сохранении мира, если местность ещё грузилась.",
   "unburden.part.biomes": "Поиск биомов",
   "unburden.part.biomes.about": "Меньше вычислений для биома каждого блока.",
   "unburden.part.tint": "Цвета биомов",

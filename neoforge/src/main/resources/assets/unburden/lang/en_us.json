@@ -23,6 +23,8 @@
   "unburden.part.footing.about": "Finds the block each mob stands on much faster.",
   "unburden.part.notices": "Block updates",
   "unburden.part.notices.about": "Less repeated work in redstone and in some mods.",
+  "unburden.part.unloads": "Leaving a world",
+  "unburden.part.unloads.about": "Fixes a freeze in \"Saving worlds\" when terrain was still loading.",
   "unburden.part.biomes": "Biome lookup",
   "unburden.part.biomes.about": "Less math to find the biome of each block.",
   "unburden.part.tint": "Biome colors",

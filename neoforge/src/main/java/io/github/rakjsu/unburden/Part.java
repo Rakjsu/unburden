@@ -24,27 +24,29 @@ public enum Part {
     MODELS("models", "client.Model", "ferritecore"),
     ITEMS("items", "ItemComponentsMixin", "ferritecore"),
     EXPERIENCE("experience", "ExperienceOrbMixin", "clumps"),
-    FOOTING("footing", "FootingMixin", null),
-    NOTICES("notices", "Notice", null),
-    BIOMES("biomes", "BiomeManagerMixin", null),
-    TINT("tint", "Tint", null),
-    AMBIENCE("ambience", "ClientLevelAmbientMixin", null);
+    FOOTING("footing", "FootingMixin"),
+    NOTICES("notices", "Notice"),
+    UNLOADS("unloads", "UnloadsMixin", "c2me", "moonrise"),
+    BIOMES("biomes", "BiomeManagerMixin"),
+    TINT("tint", "Tint"),
+    AMBIENCE("ambience", "ClientLevelAmbientMixin");
 
     private static final Logger LOG = LoggerFactory.getLogger("Unburden");
     private static final String FILE = "unburden.properties";
     private static final Set<Part> OFF = EnumSet.noneOf(Part.class);
 
     public final String key;
-    private final String mixins, rival;
+    private final String mixins;
+    private final List<String> rivals;
 
-    Part(String key, String mixins, String rival) {
+    Part(String key, String mixins, String... rivals) {
         this.key = key;
         this.mixins = mixins;
-        this.rival = rival;
+        this.rivals = List.of(rivals);
     }
 
     /** The id of an installed mod that already does this, or null. Then ours stays out. */
-    public String rival() { return rival != null && LoadingModList.get().getModFileById(rival) != null ? rival : null; }
+    public String rival() { return rivals.stream().filter(id -> LoadingModList.get().getModFileById(id) != null).findFirst().orElse(null); }
 
     /** What the file asks for, even if another mod does the job. */
     public boolean wanted() { return !OFF.contains(this); }

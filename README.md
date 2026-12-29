@@ -19,6 +19,7 @@ It adds no blocks or items. Results stay the same as in the unmodified game, wit
 | `states` `shapes` `models` `items` | Keeps one copy of data the game stores many times | FerriteCore |
 | `hidden` | Skips mobs and block entities behind solid blocks | EntityCulling |
 | `footing` | Finds the block each mob stands on much faster | |
+| `unloads` | Fixes a freeze on "Saving worlds" when terrain was still loading | |
 | `notices` | Less repeated work on each block update, most of all in redstone. Also trims what The Aether and FallingTree repeat | |
 | `experience` | Merges experience orbs and collects them in batches | Clumps |
 | `biomes` `tint` `ambience` | Less biome math in terrain, colors and ambient effects | |
@@ -39,6 +40,8 @@ FerriteCore reached 1,118 MB in the same test. The saving grows with the number 
 <img src="docs/page/head-recipes.png" width="880" alt="Instant recipe lookup">
 <img src="docs/page/recipes.png" width="880" alt="Without: 690 microseconds. With Unburden: 80 microseconds">
 
+In All the Mods 10 Aeronautics, with 32,929 crafting recipes, it went from about 2,700 to 145 microseconds.
+
 The game's own check still has the last word on every recipe, and the order is the game's, so two recipes with the same items give the result you would get without the mod.
 
 <img src="docs/page/head-structures.png" width="880" alt="Same structures, built faster">
@@ -58,7 +61,7 @@ New in 0.4.0. Part of the redstone gain comes from The Aether and FallingTree, w
 
 <img src="docs/page/head-install.png" width="880" alt="Install">
 
-1. Install NeoForge 21.1.268 or newer for Minecraft 1.21.1.
+1. Install NeoForge 21.1.86 or newer for Minecraft 1.21.1.
 2. Put the jar from [Releases](https://github.com/Rakjsu/unburden/releases/latest) in your `mods` folder.
 
 It works on the client, on the server or on both. Players without it can join a server that has it, and the other way around.

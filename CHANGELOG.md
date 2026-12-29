@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.4.1
+
+- Fixes a Minecraft bug that could freeze the game forever on "Saving worlds" when you left while terrain was still loading.
+- Works with NeoForge 21.1.86 or newer. It asked for 21.1.268 before.
+- Recipes from other mods that work like the game's own are now found by ingredient too.
+
 ## 0.4.0
 
 - Settings screen, opened from the mod list, in English, Portuguese, Spanish, Russian and Chinese.

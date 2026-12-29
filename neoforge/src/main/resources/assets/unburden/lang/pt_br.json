@@ -23,6 +23,8 @@
   "unburden.part.footing.about": "Acha muito mais rápido o bloco em que cada criatura pisa.",
   "unburden.part.notices": "Atualizações de blocos",
   "unburden.part.notices.about": "Menos trabalho repetido na redstone e em alguns mods.",
+  "unburden.part.unloads": "Sair do mundo",
+  "unburden.part.unloads.about": "Corrige o travamento em \"Salvando mundos\" com terreno ainda carregando.",
   "unburden.part.biomes": "Procura de biomas",
   "unburden.part.biomes.about": "Menos contas para achar o bioma de cada bloco.",
   "unburden.part.tint": "Cores dos biomas",

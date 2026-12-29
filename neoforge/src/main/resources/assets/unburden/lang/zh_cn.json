@@ -23,6 +23,8 @@
   "unburden.part.footing.about": "更快地找到每个生物脚下的方块。",
   "unburden.part.notices": "方块更新",
   "unburden.part.notices.about": "减少红石和部分模组中的重复工作。",
+  "unburden.part.unloads": "退出世界",
+  "unburden.part.unloads.about": "修复地形仍在加载时保存世界卡死的问题。",
   "unburden.part.biomes": "生物群系查找",
   "unburden.part.biomes.about": "用更少的计算找到方块所在的生物群系。",
   "unburden.part.tint": "生物群系颜色",

@@ -15,6 +15,7 @@
     "BlockStateCacheMixin",
     "ItemComponentsMixin",
     "FootingMixin",
+    "UnloadsMixin",
     "NoticeRecipeListMixin"
   ],
   "client": [
