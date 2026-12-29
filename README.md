@@ -75,7 +75,7 @@ On a server, edit `config/unburden.properties`: one line per part, `true` or `fa
 <details>
 <summary><b>For mod authors</b></summary>
 
-Recipes of a custom class are always checked, one by one, so nothing breaks. To have yours found by ingredient, promise that `matches` only says yes when every non-empty ingredient from `getIngredients()` is in the input:
+Recipes that keep the game's own check are found by ingredient on their own. If yours has its own `matches`, it is always checked, one by one, so nothing breaks. To have it found by ingredient too, promise that `matches` only says yes when every non-empty ingredient from `getIngredients()` is in the input:
 
 ```java
 if (ModList.get().isLoaded("unburden")) {
