@@ -21,6 +21,8 @@ It adds no blocks or items. Results stay the same as in the unmodified game, wit
 | `footing` | Finds the block each mob stands on much faster | |
 | `unloads` | Fixes a freeze on "Saving worlds" when terrain was still loading | |
 | `notices` | Less repeated work on each block update, most of all in redstone. Also trims what The Aether and FallingTree repeat | |
+| `layers` | Finds much faster where to place plants and other features in the Nether and in some modded biomes | |
+| `islands` | Works out the shape of the End islands once per column. New End terrain took about a third less processor time | |
 | `experience` | Merges experience orbs and collects them in batches | Clumps |
 | `biomes` `tint` `ambience` | Less biome math in terrain, colors and ambient effects | |
 

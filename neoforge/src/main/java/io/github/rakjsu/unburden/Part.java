@@ -27,6 +27,8 @@ public enum Part {
     FOOTING("footing", "FootingMixin"),
     NOTICES("notices", "Notice"),
     UNLOADS("unloads", "UnloadsMixin", "c2me", "moonrise"),
+    LAYERS("layers", "LayersMixin"),
+    ISLANDS("islands", "IslandsMixin", "c2me"),
     BIOMES("biomes", "BiomeManagerMixin"),
     TINT("tint", "Tint"),
     AMBIENCE("ambience", "ClientLevelAmbientMixin");

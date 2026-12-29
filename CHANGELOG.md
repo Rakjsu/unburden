@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.5.0
+
+Exploring new terrain costs less. The world comes out the same.
+
+- `layers`: finds much faster where plants and other features go on each level of the Nether and of some modded caves and biomes.
+- `islands`: works out the shape of the End islands once per column instead of at every height. In a large modpack, making new End terrain took about a third less processor time.
+- Both can be turned off in the settings screen.
+
 ## 0.4.1
 
 - Fixes a Minecraft bug that could freeze the game forever on "Saving worlds" when you left while terrain was still loading.

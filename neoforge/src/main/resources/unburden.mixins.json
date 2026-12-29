@@ -16,6 +16,8 @@
     "ItemComponentsMixin",
     "FootingMixin",
     "UnloadsMixin",
+    "LayersMixin",
+    "IslandsMixin",
     "NoticeRecipeListMixin"
   ],
   "client": [
