@@ -1,9 +1,12 @@
 package io.github.rakjsu.unburden;
 
+import java.nio.file.Files;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
+import java.util.stream.Stream;
 import net.neoforged.fml.loading.LoadingModList;
+import net.neoforged.fml.loading.moddiscovery.ModFileInfo;
 import org.objectweb.asm.tree.ClassNode;
 import org.spongepowered.asm.mixin.extensibility.IMixinConfigPlugin;
 import org.spongepowered.asm.mixin.extensibility.IMixinInfo;
@@ -20,6 +23,12 @@ public final class Switches implements IMixinConfigPlugin {
         List<String> out = new ArrayList<>();
         if (LoadingModList.get().getModFileById("aether") != null) out.addAll(List.of("NoticeAetherMixin", "NoticeAetherTravelMixin"));
         if (LoadingModList.get().getModFileById("fallingtree") != null) out.add("NoticeFallingTreeMixin");
+        ModFileInfo modernFix = LoadingModList.get().getModFileById("modernfix");
+        if (modernFix != null && Stream.of(Part.STATES, Part.SHAPES, Part.MODELS, Part.ITEMS).allMatch(p -> p.wanted() && p.rival() == null)) {
+            String home = "org/embeddedt/modernfix/%s/init/ModernFixForge.class";
+            if (Files.exists(modernFix.getFile().findResource(home.formatted("neoforge")))) out.add("WarningModernFixMixin");
+            else if (Files.exists(modernFix.getFile().findResource(home.formatted("forge")))) out.add("WarningModernFixNewMixin");
+        }
         return out;
     }
 

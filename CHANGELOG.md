@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.5.1
+
+- With ModernFix installed and FerriteCore removed, the game no longer opens on a warning that memory usage will be very high. Unburden does that job. The warning still shows if you turn off `states`, `shapes`, `models` or `items`.
+
 ## 0.5.0
 
 Exploring new terrain costs less. The world comes out the same.
