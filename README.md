@@ -68,6 +68,8 @@ New in 0.4.0. Part of the redstone gain comes from The Aether and FallingTree, w
 
 It works on the client, on the server or on both. Players without it can join a server that has it, and the other way around.
 
+**Opened and walked through in these modpacks**, replacing the mods it covers: All the Mods 10, All the Mods 10 Aeronautics, All the Mons, Infinity Legacy II, Techopolis 3 and The Pixelmon Modpack. Each one went from the menu to a new world, the Nether and the End, and back out.
+
 <img src="docs/page/head-settings.png" width="880" alt="Settings">
 
 Open the mod list, pick Unburden and press Config. Each part says what it does and can be turned off, and the screen shows when another mod already does the job. Changes apply after restarting the game.
