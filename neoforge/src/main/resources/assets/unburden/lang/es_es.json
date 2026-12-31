@@ -29,6 +29,8 @@
   "unburden.part.relight.about": "Evita solicitudes de redibujado repetidas al recibir datos de iluminación.",
   "unburden.part.sky": "Cielo y niebla",
   "unburden.part.sky.about": "Mezcla los colores de los biomas con menos objetos temporales por fotograma.",
+  "unburden.part.wire": "Polvo de redstone",
+  "unburden.part.wire.about": "Consulta directamente el polvo vecino en tramos planos sin fuentes externas de señal.",
   "unburden.part.hoppers": "Salida de tolvas",
   "unburden.part.hoppers.about": "Evita intentos de transferencia a barriles, cofres simples y tolvas llenos del juego.",
   "unburden.part.poiread": "Lectura de datos de aldeas",

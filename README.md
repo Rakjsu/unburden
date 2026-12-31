@@ -10,6 +10,12 @@
 
 <a name="benchmarks"></a>
 
+### Redstone dust in 0.24.0
+
+With 128 observer clocks driving flat dust lines, average server tick time fell from **5.80 to 3.83 ms** and **5.83 to 3.80 ms** in two comparisons. We measured 900 ticks after 300 warmup ticks per run on an uncapped test server, changing only `wire`.
+
+With 32 clocks the average also fell, but the slowest ticks varied between runs. Signal traces matched with and without the shortcut, including a separate test with comparators and pistons.
+
 ### Full hopper outputs in 0.23.0
 
 With 5,000 hoppers pushing into full barrels, median server tick time fell from **8.67 to 2.98 ms** in one comparison and **8.81 to 3.27 ms** in the other. Each run measured 900 ticks after 300 warmup ticks on an uncapped test server. Only `hoppers` changed between runs.
@@ -72,6 +78,7 @@ Unburden disables the matching optimization when it detects FastSuite, Clumps, F
 | Memory | Shares palette metadata, keeps uniform lighting compact and reuses temporary arrays. |
 | Terrain | Avoids repeated calculations for noise, caves, aquifers and biomes. |
 | Entities | Filters distant neighbors and reduces repeated collision and navigation checks. |
+| Redstone | Reads neighboring dust directly on flat runs without external power. Leaves update scheduling to the game. |
 | Hoppers | Checks each stack’s actual limit before trying to push into full barrels, single chests and hoppers. Rechecks each attempt. |
 | Server | Spreads queued chunk work across ticks and skips scans until a block or fluid tick is due. |
 | Storage | Reuses buffers and decompressors and speeds up palette reconstruction. Faster compression can produce larger region files. |
@@ -116,6 +123,7 @@ During development we opened and explored worlds in All the Mods 10, All the Mod
 
 | Version | Highlights |
 |---|---|
+| [0.24.0](https://github.com/Rakjsu/unburden/releases/tag/v0.24.0) | Faster signal checks on flat redstone dust lines |
 | [0.23.0](https://github.com/Rakjsu/unburden/releases/tag/v0.23.0) | Fewer failed hopper transfers into full inventories |
 | [0.22.0](https://github.com/Rakjsu/unburden/releases/tag/v0.22.0) | Earlier village data reads and temporary file preparation during autosaves |
 | [0.21.0](https://github.com/Rakjsu/unburden/releases/tag/v0.21.0) | Time limits for queued chunk work between ticks |
@@ -126,7 +134,7 @@ During development we opened and explored worlds in All the Mods 10, All the Mod
 
 <img src="docs/page/sec-10.svg" width="880" alt="What we want to measure next">
 
-- How redstone update costs scale with circuit size.
+- How the cost of mob sensors changes in crowded areas.
 - Which operations still cause long autosaves under load.
 - Startup time and server performance with multiple players online.
 

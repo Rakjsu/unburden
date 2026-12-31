@@ -29,6 +29,8 @@
   "unburden.part.relight.about": "Evita avisos repetidos ao redesenhar as seções que receberam luz.",
   "unburden.part.sky": "Céu e neblina",
   "unburden.part.sky.about": "Mistura as cores dos biomas com menos objetos temporários por quadro.",
+  "unburden.part.wire": "Pó de redstone",
+  "unburden.part.wire.about": "Consulta diretamente os fios vizinhos em trechos planos sem fontes externas de sinal.",
   "unburden.part.hoppers": "Saída dos funis",
   "unburden.part.hoppers.about": "Evita tentativas de transferência para barris, baús simples e funis cheios do jogo.",
   "unburden.part.poiread": "Leitura de dados das aldeias",

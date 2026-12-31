@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.24.0
+
+- `wire` calculates redstone dust strength from the four neighboring positions on flat runs with no external power source. It reads live block states in one loaded chunk and keeps the game's update queue and notification order.
+- The full calculation still runs at chunk edges, near components, on steps and wherever the surrounding blocks fall outside the supported layout. Set `wire=false` and restart to disable the shortcut.
+- In two comparisons with 128 observer clocks, average tick time fell by 34–35%. With 32 clocks the average fell by about 22%, while the 99th percentile varied between runs.
+
 ## 0.23.0
 
 - `hoppers` checks each stack's actual limit before trying to push items into a full vanilla barrel, single chest or hopper. It reads the slots again on every attempt so a newly opened slot is available immediately.
