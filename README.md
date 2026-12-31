@@ -122,6 +122,8 @@ During development we opened and explored worlds in All the Mods 10, All the Mod
 - Which operations still cause long autosaves under load.
 - Startup time and server performance with multiple players online.
 
+[Development roadmap and testing criteria](https://github.com/Rakjsu/unburden/blob/main/ROADMAP.md)
+
 <details>
 <summary><b>For mod authors</b></summary>
 
