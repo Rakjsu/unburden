@@ -29,6 +29,8 @@
   "unburden.part.relight.about": "Skips duplicate redraw requests when chunk lighting arrives.",
   "unburden.part.sky": "Sky and fog",
   "unburden.part.sky.about": "Blends biome colors with fewer temporary objects per frame.",
+  "unburden.part.window": "Chunk work between ticks",
+  "unburden.part.window.about": "Limits time spent polling queued chunk tasks between server ticks.",
   "unburden.part.inflate": "DEFLATE decompression",
   "unburden.part.inflate.about": "Reuses up to eight decompressors for buffered region reads. Requires region buffers.",
   "unburden.part.ioread": "Asynchronous reads",

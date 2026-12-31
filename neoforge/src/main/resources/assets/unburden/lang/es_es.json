@@ -29,6 +29,8 @@
   "unburden.part.relight.about": "Evita solicitudes de redibujado repetidas al recibir datos de iluminación.",
   "unburden.part.sky": "Cielo y niebla",
   "unburden.part.sky.about": "Mezcla los colores de los biomas con menos objetos temporales por fotograma.",
+  "unburden.part.window": "Chunks entre ticks",
+  "unburden.part.window.about": "Limita el tiempo dedicado a las tareas de chunks entre ticks del servidor.",
   "unburden.part.inflate": "Descompresión DEFLATE",
   "unburden.part.inflate.about": "Reutiliza hasta ocho descompresores con los búferes de región activos.",
   "unburden.part.ioread": "Lecturas asíncronas",

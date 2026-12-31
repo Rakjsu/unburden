@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.21.0
+
+- `window` limits how long the server keeps starting queued chunk tasks between ticks. It leaves pending tasks in order and lets synchronous loads finish. A large batch may take more ticks to complete.
+- Stress tests showed lower peak intervals when revisiting saved terrain. At 20 ticks per second, the test did not show a consistent improvement and some trips took longer. A single slow task or a world save can still cause a pause.
+- The limit applies to the regular server loop. Startup, shutdown, tick sprints and the world save schedule are unchanged. Turn off `window` to compare behavior after restarting.
+
 ## 0.20.0
 
 Cumulative update since 0.5.1. The milestones below group the changes by development version.

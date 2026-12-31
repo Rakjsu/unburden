@@ -27,6 +27,7 @@ It adds no blocks or items. Results stay the same as in the unmodified game, wit
 | `buffers` | Creates graphics resources for each chunk section layer on its first bind | Sodium, Embeddium |
 | `relight` | Groups overlapping redraw requests within each chunk lighting pass on the client | |
 | `sky` | Blends sky and fog colors with fewer temporary vectors per frame | |
+| `window` | Shares queued chunk work across server ticks to reduce long pauses during exploration | |
 | `inflate` | Reuses up to eight DEFLATE decompressors with region buffers enabled | |
 | `ioread` | Skips empty write requests after asynchronous region reads | |
 | `assembly` | Counts local block indices directly while rebuilding chunk sections | |

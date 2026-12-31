@@ -29,6 +29,8 @@
   "unburden.part.relight.about": "Evita avisos repetidos ao redesenhar as seções que receberam luz.",
   "unburden.part.sky": "Céu e neblina",
   "unburden.part.sky.about": "Mistura as cores dos biomas com menos objetos temporários por quadro.",
+  "unburden.part.window": "Chunks entre ticks",
+  "unburden.part.window.about": "Limita o tempo gasto com tarefas de chunks entre os ticks do servidor.",
   "unburden.part.inflate": "Descompressão DEFLATE",
   "unburden.part.inflate.about": "Reutiliza até oito descompressores com os buffers de região ativos.",
   "unburden.part.ioread": "Leituras assíncronas",

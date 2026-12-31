@@ -18,6 +18,7 @@
     "VillagePoiMixin",
     "VillageStorageMixin",
     "HeatMixin",
+    "ChunkWindowMixin",
     "IoReadMixin",
     "AssemblyAccess",
     "AssemblyMixin",

@@ -30,6 +30,7 @@ public enum Part {
     FOOTING("footing", "FootingMixin"),
     VILLAGE("village", "Village"),
     HEAT("heat", "HeatMixin"),
+    WINDOW("window", "ChunkWindowMixin"),
     INFLATE("inflate", null),
     IOREAD("ioread", "IoReadMixin"),
     ASSEMBLY("assembly", "mixin.Assembly"),
