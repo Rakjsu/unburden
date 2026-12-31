@@ -30,6 +30,8 @@ public enum Part {
     FOOTING("footing", "FootingMixin"),
     VILLAGE("village", "Village"),
     HEAT("heat", "HeatMixin"),
+    ROUTEPOS("routepos", "RoutePosMixin"),
+    ROUTES("routes", "RouteTypeMixin"),
     PERCEPTION("perception", "PerceptionMixin"),
     SITES("sites", "SecondarySitesMixin"),
     WIRE("wire", "WireStrengthMixin"),

@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.26.0
+
+- `routes` reuses the first foot cell classification for the final open-space check in the same ground node scan. The evaluator keeps the last set of terrain types and the raw foot type. A new scan gets a new set.
+- `routepos` checks the game's existing path cache before creating a lookup function. A miss costs an extra lookup. The game still calculates missing values and clears the cache. Both options can be disabled separately. Restart after changing settings.
+- In two comparisons of 200 requests per batch, median search time fell by 33–39% on flat ground and 8–21% in a fence maze. Temporary allocation per search increased from 10.7 to 14.9–17.9 kB on flat ground and decreased from 45.6 to 40.3 kB in the maze.
+- Path nodes, costs and reachability matched with the settings off and on. Closing and reopening a passage restored the original routes. All 200 cows reached their destinations in a separate movement test.
+
 ## 0.25.0
 
 - `perception` measures each candidate's distance once when sorting ordinary lists of 64 to 2,048 nearby living entities. It keeps equal distances in their original order and checks full precision before changing the list. It does not reuse positions between scans.

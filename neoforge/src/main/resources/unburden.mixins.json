@@ -18,6 +18,8 @@
     "VillagePoiMixin",
     "VillageStorageMixin",
     "HeatMixin",
+    "RoutePosMixin",
+    "RouteTypeMixin",
     "PerceptionMixin",
     "SecondarySitesMixin",
     "WireStrengthMixin",

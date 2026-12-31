@@ -10,6 +10,12 @@
 
 <a name="benchmarks"></a>
 
+### Ground paths in 0.26.0
+
+For batches of 200 path requests, median search time fell by **33–39% on flat ground** and **8–21% in a fence maze**. Both runs produced the same paths with the options off and on, including after closing and reopening a passage.
+
+Temporary allocation per request rose from 10.7 to 14.9–17.9 kB on flat ground and fell from 45.6 to 40.3 kB in the maze. We measured 51 batches after 120 warmup batches in each scenario. These figures cover path searches only. In a separate movement test, all 200 cows reached their destinations in both configurations.
+
 ### Mob sensors in 0.25.0
 
 With 1,000 nearby creatures, a villager's median scan time fell from **157.5 to 37.8 µs** and **157.3 to 37.2 µs** in two comparisons. At 100 candidates the second comparison was nearly even. Lists below 64 entries still use the original sort.
@@ -83,6 +89,7 @@ Unburden disables the matching optimization when it detects FastSuite, Clumps, F
 |---|---|
 | Memory | Shares palette metadata, keeps uniform lighting compact and reuses temporary arrays. |
 | Terrain | Avoids repeated calculations for noise, caves, aquifers and biomes. |
+| Navigation | Checks known cells first and avoids a repeated foot check during ground path searches. |
 | Mob sensors | Reuses distances within a single scan and skips empty secondary job site searches for villagers. |
 | Entities | Filters distant neighbors and reduces repeated collision and navigation checks. |
 | Redstone | Reads neighboring dust directly on flat runs without external power. Leaves update scheduling to the game. |
@@ -130,6 +137,7 @@ During development we opened and explored worlds in All the Mods 10, All the Mod
 
 | Version | Highlights |
 |---|---|
+| [0.26.0](https://github.com/Rakjsu/unburden/releases/tag/v0.26.0) | Ground pathfinding and repeated cell checks |
 | [0.25.0](https://github.com/Rakjsu/unburden/releases/tag/v0.25.0) | Distance sorting for crowded areas and villager job site checks |
 | [0.24.0](https://github.com/Rakjsu/unburden/releases/tag/v0.24.0) | Faster signal checks on flat redstone dust lines |
 | [0.23.0](https://github.com/Rakjsu/unburden/releases/tag/v0.23.0) | Fewer failed hopper transfers into full inventories |
@@ -142,7 +150,7 @@ During development we opened and explored worlds in All the Mods 10, All the Mod
 
 <img src="docs/page/sec-10.svg" width="880" alt="What we want to measure next">
 
-- How much time mobs spend finding paths around obstacles.
+- How movement and collision costs change in dense crowds.
 - Which operations still cause long autosaves under load.
 - Startup time and server performance with multiple players online.
 
