@@ -25,6 +25,9 @@ public final class Sight {
         java.util.Arrays.fill(known, (byte) 0);
     }
 
+    /** Release the block lookup between passes while keeping the scratch arrays. */
+    public void finish() { world = null; }
+
     public boolean hidden(double x0, double y0, double z0, double x1, double y1, double z1) {
         if (ex > x0 - 1 && ex < x1 + 1 && ey > y0 - 1 && ey < y1 + 1 && ez > z0 - 1 && ez < z1 + 1) return false;      // right up against it
         if (ex < x0 && !face(0, x0 - OUT, y0, y1, z0, z1) || ex > x1 && !face(0, x1 + OUT, y0, y1, z0, z1)) return false;

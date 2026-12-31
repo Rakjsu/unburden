@@ -1,6 +1,7 @@
 package io.github.rakjsu.unburden;
 
 import io.github.rakjsu.unburden.core.Sight;
+import java.lang.ref.WeakReference;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.ExecutorService;
@@ -34,7 +35,7 @@ public final class Veil {
     private static final long STILL = 40_000_000L, WALKING = 12_000_000L;
 
     /** A finished pass. */
-    private record Pass(int number, ClientLevel level, double x, double y, double z, long when, long done) {}
+    private record Pass(int number, WeakReference<ClientLevel> level, double x, double y, double z, long when, long done) {}
 
     private record Asked(Veiled who, double x0, double y0, double z0, double x1, double y1, double z1) {}
 
@@ -62,8 +63,9 @@ public final class Veil {
         drawing = level != null;
         long time = System.nanoTime();
         Pass p = last;
-        now = p != null && p.level == level && time - p.when < OLD && eye.distanceToSqr(p.x, p.y, p.z) < MOVED ? p : null;
-        boolean still = p != null && p.level == level && eye.distanceToSqr(p.x, p.y, p.z) < 1e-4;
+        if (!drawing || p != null && !p.level.refersTo(level)) p = null;
+        now = p != null && time - p.when < OLD && eye.distanceToSqr(p.x, p.y, p.z) < MOVED ? p : null;
+        boolean still = p != null && eye.distanceToSqr(p.x, p.y, p.z) < 1e-4;
         asked = !looking && (p == null || time - p.done > (still ? STILL : WALKING)) ? new ArrayList<>() : null;
     }
 
@@ -72,9 +74,10 @@ public final class Veil {
         now = null;
         List<Asked> list = asked;
         asked = null;
-        if (list == null || list.isEmpty()) return;
-        looking = true;
         ClientLevel in = level;
+        level = null;
+        if (in == null || list == null || list.isEmpty()) return;
+        looking = true;
         int n = ++number;
         EYES.execute(() -> {
             try {
@@ -82,6 +85,7 @@ public final class Veil {
             } catch (Throwable t) {      // the world may change midway: with no answer, everything gets drawn
                 LoggerFactory.getLogger("Unburden").debug("sight pass dropped", t);
             } finally {
+                SIGHT.finish();
                 looking = false;
             }
         });
@@ -95,7 +99,7 @@ public final class Veil {
             return s.canOcclude() && s.isSolidRender(in, at);
         }, eye.x, eye.y, eye.z);
         for (Asked a : list) a.who.unburden$hiddenIn(SIGHT.hidden(a.x0, a.y0, a.z0, a.x1, a.y1, a.z1) ? n : 0);
-        last = new Pass(n, in, eye.x, eye.y, eye.z, when, System.nanoTime());
+        last = new Pass(n, new WeakReference<>(in), eye.x, eye.y, eye.z, when, System.nanoTime());
     }
 
     public static boolean hides(Entity e) {

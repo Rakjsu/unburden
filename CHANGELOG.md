@@ -1,5 +1,26 @@
 # Changelog
 
+## 0.20.0
+
+Cumulative update since 0.5.1. The milestones below group the changes by development version.
+
+- **0.20.0** Reuses up to eight DEFLATE decompressors, skips empty write requests after reads and counts local block indices directly while rebuilding sections on the server thread. See `SectorInput`, `SectorInflaterMixin`, `IoReadMixin`, `AssemblyAccess`, `AssemblyMixin`.
+- **0.19.0** Reads NBT long arrays in batches after quota checks and reuses decoded block states and biomes within each chunk. See `LongBatch`, `PaletteDecoder`, `NbtReadMixin`, `PaletteUnpack`, `RebuildMixin`, `BiomeLoadMixin`.
+- **0.18.0** Uses DEFLATE level 4, reusable region buffers and constant-time unload queue size checks. Region files may grow and read times can vary. See `UnloadQueue`, `RegionDeflater`, `SectorBuffer`, `SectorInput`, `DeflateMixin`, `DrainMixin`, `SectorReadMixin`, `SectorWriteMixin`, `SectorStorageMixin`, `SectorInflaterMixin`.
+- **0.17.0** Checks queues without streams, skips scans before scheduled ticks are due and saves uniform palettes directly. See `AsyncSorterMixin`, `TickScheduleMixin`, `PackingMixin`.
+- **0.16.0** Reduces per-palette synchronization overhead and releases carving data and unnecessary task copies. See `PaletteGuard`, `PaletteGuardMixin`, `PartialNoiseAccess`, `PartialCarversMixin`, `PartialTicksMixin`, `TaskQueueMixin`.
+- **0.15.0** Shares immutable metadata, keeps lighting compact and reuses temporary density arrays. See `LightBands`, `DensityScratch`, `ResidentPaletteMixin`, `ResidentEventsMixin`, `ResidentTicksMixin`, `LightStoreMixin`, `LightStoreSaveMixin`, `DensityScratchMixin`.
+- **0.14.0** Reduces temporary allocations in material rules and surface biome lookups. See `RuleMaterialMixin`, `RuleSurfaceMixin`, `SurfaceBiomeMixin`.
+- **0.13.0** Reduces repeated work in tunnel carving, aquifer lookups and terrain noise. See `AquiferSites`, `TunnelRandomMixin`, `AquiferMixin`, `NoiseBlendedMixin`, `NoisePerlinMixin`.
+- **0.12.0** Reuses the generation center and spreads background save checks over ticks while keeping explicit saves intact. See `RegionCenterMixin`, `SaveCursor`, `SavePacingMixin`.
+- **0.11.0** Creates section buffers on demand, groups lighting redraws and reduces temporary sky and fog vectors. See `SectionBuffer`, `SkyBlend`, `client/BuffersSectionMixin`, `client/BuffersVertexMixin`, `client/RelightMixin`, `client/SkyColorsMixin`, `client/SkyFogMixin`.
+- **0.10.0** Avoids redundant height scans and groups repeated block indices when counting palettes. See `ChunkHeightsMixin`, `ChunkPaletteMixin`.
+- **0.9.0** Skips empty columns during point of interest searches and reuses fire hazard checks until tags change. See `VillageColumns`, `VillagePoiMixin`, `VillageStorageMixin`, `Heat`, `HeatMixin`.
+- **0.8.0** Reduces block collision lookups and keeps the normal path for missing chunks and unusual bounds. See `BlockSweep`, `BlockSweepMixin`.
+- **0.7.0** Filters nearby entity searches by occupied columns and updates the index as entities move. See `Nearby`, `NearbyEntityMixin`, `NearbySectionMixin`.
+- **0.6.0** Stops checking vertical motion once the path is fully blocked. See `CollisionsMixin`.
+- **0.5.2** Releases world and block lookup references after rendering and visibility checks. See `Veil`, `Sight`.
+
 ## 0.5.1
 
 - With ModernFix installed and FerriteCore removed, the game no longer opens on a warning that memory usage will be very high. Unburden does that job. The warning still shows if you turn off `states`, `shapes`, `models` or `items`.

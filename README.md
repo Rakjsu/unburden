@@ -19,6 +19,41 @@ It adds no blocks or items. Results stay the same as in the unmodified game, wit
 | `states` `shapes` `models` `items` | Keeps one copy of data the game stores many times | FerriteCore |
 | `hidden` | Skips mobs and block entities behind solid blocks | EntityCulling |
 | `footing` | Finds the block each mob stands on much faster | |
+| `collisions` | Stops checking obstacles once a purely vertical move is fully blocked | |
+| `sweep` | Checks for blocks in a moving entity's path on the server. Skips ordinary air and looks up each chunk once for small movements | |
+| `nearby` | Filters out distant entities before checking collisions and pushes in crowded server sections. Keeps the original order and checks each candidate's current bounds | |
+| `village` | Skips columns known to have no points of interest when villagers search for beds, bells and workstations | |
+| `heat` | Reuses the fire hazard check for each block state while mobs plan routes. Tag updates clear the saved results | |
+| `buffers` | Creates graphics resources for each chunk section layer on its first bind | Sodium, Embeddium |
+| `relight` | Groups overlapping redraw requests within each chunk lighting pass on the client | |
+| `sky` | Blends sky and fog colors with fewer temporary vectors per frame | |
+| `inflate` | Reuses up to eight DEFLATE decompressors with region buffers enabled | |
+| `ioread` | Skips empty write requests after asynchronous region reads | |
+| `assembly` | Counts local block indices directly while rebuilding chunk sections | |
+| `nbtread` | Reads NBT long arrays in batches after the game's size checks | |
+| `rebuild` | Reuses decoded block states while loading each chunk | |
+| `biomeload` | Reuses decoded biome entries while loading each chunk | |
+| `deflate` | Speeds up DEFLATE region writes at the cost of potentially larger files | |
+| `sectors` | Reuses temporary memory for region reads and sizes write buffers based on recent chunks | |
+| `drain` | Counts pending unloads without walking the queue | |
+| `async` | Checks chunk queues for pending work without building a stream | |
+| `ticks` | Skips scanning scheduled block and fluid ticks while all are in the future | |
+| `packing` | Saves uniform block and biome palettes without expanding their indices | |
+| `guards` | Detects concurrent palette access with a separate lightweight guard per container | |
+| `partial` | Releases terrain noise caches after carving and trims initial tick indexes on unfinished chunks | |
+| `tasks` | Skips empty priorities and moves queued batches without copying them when possible | |
+| `resident` | Shares immutable palette metadata and starts event and tick indexes small | |
+| `lightstore` | Keeps fully lit sections compact, including during saves | |
+| `scratch` | Reuses small arrays for terrain density sums within each worker thread | |
+| `rules` | Checks immutable material and surface rules in order without allocating iterators | |
+| `surface` | Reuses a lazy biome lookup within each surface generation context | |
+| `tunnels` | Uses a local random generator for each cave tunnel | |
+| `aquifers` | Reuses nearby aquifer sites when pressure cannot affect the result | |
+| `noise` | Skips unnecessary coordinate wrapping in Perlin and blended terrain noise | |
+| `region` | Reuses the central chunk when a generation step requests its own input | |
+| `pacing` | Spreads background save checks over multiple ticks in large worlds | |
+| `heights` | Skips the block scan when the saved chunk already contains every required heightmap | |
+| `palettes` | Groups repeated block IDs when counting local palettes in chunk sections, preserving the game's count order | |
 | `unloads` | Fixes a freeze on "Saving worlds" when terrain was still loading | |
 | `notices` | Less repeated work on each block update, most of all in redstone. Also trims what The Aether and FallingTree repeat | |
 | `layers` | Finds much faster where to place plants and other features in the Nether and in some modded biomes | |

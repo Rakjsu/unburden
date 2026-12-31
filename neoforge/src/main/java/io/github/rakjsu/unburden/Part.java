@@ -18,6 +18,9 @@ import org.slf4j.LoggerFactory;
 public enum Part {
     RECIPES("recipes", "RecipeManagerMixin", "fastsuite"),
     STRUCTURES("structures", "Jigsaw", "structure_layout_optimizer"),
+    BUFFERS("buffers", "client.Buffers", "sodium", "embeddium"),
+    RELIGHT("relight", "client.RelightMixin"),
+    SKY("sky", "client.Sky"),
     HIDDEN("hidden", "client.Veil", "entityculling"),
     STATES("states", "StateHolderMixin", "ferritecore"),
     SHAPES("shapes", "BlockStateCacheMixin", "ferritecore"),
@@ -25,6 +28,38 @@ public enum Part {
     ITEMS("items", "ItemComponentsMixin", "ferritecore"),
     EXPERIENCE("experience", "ExperienceOrbMixin", "clumps"),
     FOOTING("footing", "FootingMixin"),
+    VILLAGE("village", "Village"),
+    HEAT("heat", "HeatMixin"),
+    INFLATE("inflate", null),
+    IOREAD("ioread", "IoReadMixin"),
+    ASSEMBLY("assembly", "mixin.Assembly"),
+    NBTREAD("nbtread", "NbtReadMixin"),
+    REBUILD("rebuild", "RebuildMixin"),
+    BIOMELOAD("biomeload", "BiomeLoadMixin"),
+    DEFLATE("deflate", "DeflateMixin"),
+    SECTORS("sectors", "mixin.Sector"),
+    DRAIN("drain", "DrainMixin"),
+    ASYNC("async", "AsyncSorterMixin"),
+    TICKS("ticks", "TickScheduleMixin"),
+    PACKING("packing", "PackingMixin"),
+    GUARDS("guards", "PaletteGuardMixin"),
+    PARTIAL("partial", "mixin.Partial"),
+    TASKS("tasks", "TaskQueueMixin"),
+    RESIDENT("resident", "Resident"),
+    LIGHTSTORE("lightstore", "LightStore"),
+    SCRATCH("scratch", "DensityScratchMixin"),
+    RULES("rules", "mixin.Rule"),
+    SURFACE("surface", "SurfaceBiomeMixin"),
+    TUNNELS("tunnels", "TunnelRandomMixin"),
+    AQUIFERS("aquifers", "AquiferMixin"),
+    NOISE("noise", "Noise"),
+    REGION("region", "RegionCenterMixin"),
+    PACING("pacing", "SavePacingMixin"),
+    HEIGHTS("heights", "ChunkHeightsMixin"),
+    PALETTES("palettes", "ChunkPaletteMixin"),
+    SWEEP("sweep", "BlockSweepMixin"),
+    NEARBY("nearby", "Nearby"),
+    COLLISIONS("collisions", "CollisionsMixin"),
     NOTICES("notices", "Notice"),
     UNLOADS("unloads", "UnloadsMixin", "c2me", "moonrise"),
     LAYERS("layers", "LayersMixin"),
@@ -57,7 +92,7 @@ public enum Part {
     public static boolean savedOn(Part p) { return !"false".equalsIgnoreCase(read().getProperty(p.key, "true").trim()); }
 
     static boolean allows(String mixin) {
-        for (Part p : values()) if (mixin.contains(p.mixins)) return p.wanted() && p.rival() == null;
+        for (Part p : values()) if (p.mixins != null && mixin.contains(p.mixins)) return p.wanted() && p.rival() == null;
         return true;
     }
 

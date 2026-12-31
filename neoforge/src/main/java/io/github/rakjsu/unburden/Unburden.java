@@ -7,6 +7,6 @@ import net.neoforged.neoforge.event.TagsUpdatedEvent;
 @Mod("unburden")
 public final class Unburden {
     public Unburden() {
-        NeoForge.EVENT_BUS.addListener(TagsUpdatedEvent.class, e -> RecipeIndex.forget());
+        NeoForge.EVENT_BUS.addListener(TagsUpdatedEvent.class, e -> { RecipeIndex.forget(); Heat.forget(); });
     }
 }
