@@ -4,7 +4,7 @@ These are proposed milestones. Test results determine which changes ship. A vers
 
 | Target | Investigation | What to check |
 |---|---|---|
-| 0.23.0 | Hoppers and inventories | Idle, open, active and blocked setups at 100, 500, 1,000 and 5,000 hoppers. Check item counts and transfer timing. |
+| 0.23.0 | Hoppers and inventories (tested) | Idle, open, active and blocked setups at 100, 500, 1,000 and 5,000 hoppers. Check item counts and transfer timing. |
 | 0.24.0 | Redstone and block updates | Update order, comparator output and tick spikes in large circuits. |
 | 0.25.0 | Mob sensors and decisions | Target selection and reaction times in crowded areas. |
 | 0.26.0 | Pathfinding | Route validity, reachability and work per search. |

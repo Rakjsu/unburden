@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.23.0
+
+- `hoppers` checks each stack's actual limit before trying to push items into a full vanilla barrel, single chest or hopper. It reads the slots again on every attempt so a newly opened slot is available immediately.
+- The optimization is limited to standard vanilla hoppers and the standard NeoForge inventory wrapper. Double chests, custom handlers and other inventories keep their existing transfer logic.
+- In two comparisons with 5,000 hoppers facing full barrels, median server tick time fell by 63–66%. With active transfers, the median rose by 11–13 microseconds. Results depend on the workload.
+- Redstone locking, comparator output, pulling from above and transfer cooldowns stay under game control. Set `hoppers=false` and restart to disable this optimization.
+
 ## 0.22.0
 
 - `poiread` overlaps the region read for village points of interest with the wait for saved chunk reconstruction. Up to 128 entries per storage can be waiting for use. Writes and section removals invalidate them. The server still checks the blocks and decodes the records.

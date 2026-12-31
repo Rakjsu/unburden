@@ -10,6 +10,12 @@
 
 <a name="benchmarks"></a>
 
+### Full hopper outputs in 0.23.0
+
+With 5,000 hoppers pushing into full barrels, median server tick time fell from **8.67 to 2.98 ms** in one comparison and **8.81 to 3.27 ms** in the other. Each run measured 900 ticks after 300 warmup ticks on an uncapped test server. Only `hoppers` changed between runs.
+
+During active transfers the median rose by 11–13 microseconds. All four runs delivered the same 745,000 items. Set `hoppers=false` to compare results on your own server.
+
 <img src="docs/page/sec-1.svg" width="880" alt="Exploration and autosaves">
 
 When you return to a village, the server starts reading data about beds and workstations before it rebuilds saved chunks. During autosaves, it prepares an empty temporary file while saving players and chunks.
@@ -66,6 +72,7 @@ Unburden disables the matching optimization when it detects FastSuite, Clumps, F
 | Memory | Shares palette metadata, keeps uniform lighting compact and reuses temporary arrays. |
 | Terrain | Avoids repeated calculations for noise, caves, aquifers and biomes. |
 | Entities | Filters distant neighbors and reduces repeated collision and navigation checks. |
+| Hoppers | Checks each stack’s actual limit before trying to push into full barrels, single chests and hoppers. Rechecks each attempt. |
 | Server | Spreads queued chunk work across ticks and skips scans until a block or fluid tick is due. |
 | Storage | Reuses buffers and decompressors and speeds up palette reconstruction. Faster compression can produce larger region files. |
 | Client | Delays buffer creation until first use and groups overlapping lighting updates. |
@@ -90,7 +97,7 @@ Players without Unburden can join a server that runs it. You can also use it on 
 
 <a name="tests"></a>
 
-<img src="docs/page/sec-8.svg" width="880" alt="How we tested this release">
+<img src="docs/page/sec-8.svg" width="880" alt="How we tested 0.22.0">
 
 | Check | Result |
 |---|---|
@@ -109,6 +116,7 @@ During development we opened and explored worlds in All the Mods 10, All the Mod
 
 | Version | Highlights |
 |---|---|
+| [0.23.0](https://github.com/Rakjsu/unburden/releases/tag/v0.23.0) | Fewer failed hopper transfers into full inventories |
 | [0.22.0](https://github.com/Rakjsu/unburden/releases/tag/v0.22.0) | Earlier village data reads and temporary file preparation during autosaves |
 | [0.21.0](https://github.com/Rakjsu/unburden/releases/tag/v0.21.0) | Time limits for queued chunk work between ticks |
 | [0.20.0](https://github.com/Rakjsu/unburden/releases/tag/v0.20.0) | Cumulative improvements to memory use, terrain, entities and storage |
@@ -118,7 +126,7 @@ During development we opened and explored worlds in All the Mods 10, All the Mod
 
 <img src="docs/page/sec-10.svg" width="880" alt="What we want to measure next">
 
-- How hopper and inventory costs scale with farm size.
+- How redstone update costs scale with circuit size.
 - Which operations still cause long autosaves under load.
 - Startup time and server performance with multiple players online.
 

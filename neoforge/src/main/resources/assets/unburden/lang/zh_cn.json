@@ -29,6 +29,8 @@
   "unburden.part.relight.about": "收到区块光照数据时，减少重复的重绘请求。",
   "unburden.part.sky": "天空与雾",
   "unburden.part.sky.about": "混合生物群系颜色时，减少每帧创建的临时对象。",
+  "unburden.part.hoppers": "漏斗输出",
+  "unburden.part.hoppers.about": "跳过向已满的原版木桶、单个箱子和漏斗传输物品的尝试。",
   "unburden.part.poiread": "村庄数据读取",
   "unburden.part.poiread.about": "在重建已保存的区块之前开始读取兴趣点。",
   "unburden.part.autosave": "世界自动保存",

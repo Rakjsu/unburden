@@ -30,6 +30,7 @@ public enum Part {
     FOOTING("footing", "FootingMixin"),
     VILLAGE("village", "Village"),
     HEAT("heat", "HeatMixin"),
+    HOPPERS("hoppers", "HopperOutputMixin"),
     POIREAD("poiread", "mixin.PoiRead"),
     AUTOSAVE("autosave", "mixin.Autosave"),
     WINDOW("window", "ChunkWindowMixin"),

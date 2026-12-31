@@ -29,6 +29,8 @@
   "unburden.part.relight.about": "Evita avisos repetidos ao redesenhar as seções que receberam luz.",
   "unburden.part.sky": "Céu e neblina",
   "unburden.part.sky.about": "Mistura as cores dos biomas com menos objetos temporários por quadro.",
+  "unburden.part.hoppers": "Saída dos funis",
+  "unburden.part.hoppers.about": "Evita tentativas de transferência para barris, baús simples e funis cheios do jogo.",
   "unburden.part.poiread": "Leitura de dados das aldeias",
   "unburden.part.poiread.about": "Inicia a leitura dos pontos de interesse antes de reconstruir chunks salvos.",
   "unburden.part.autosave": "Salvamento automático do mundo",
