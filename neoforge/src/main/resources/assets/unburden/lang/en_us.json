@@ -29,6 +29,8 @@
   "unburden.part.relight.about": "Skips duplicate redraw requests when chunk lighting arrives.",
   "unburden.part.sky": "Sky and fog",
   "unburden.part.sky.about": "Blends biome colors with fewer temporary objects per frame.",
+  "unburden.part.startup": "Font loading",
+  "unburden.part.startup.about": "Shares Unicode character lists during font preparation and releases them afterwards.",
   "unburden.part.locality": "Local entity searches",
   "unburden.part.locality.about": "Looks up a section directly when the entire search fits inside it.",
   "unburden.part.routes": "Walking routes",

@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.28.0
+
+- The client now builds the character list once per shared Unihex provider during font preparation. Each font keeps its own union and provider order. The font manager clears its lookup table when preparation completes, including on failure.
+- With the default resources, Unihex list builds fell from nine to five per launch. These calls allocated about 4.25 MiB less per launch across two pairs of runs. Peak process memory varied, and launch times were close.
+- Disable `startup` and restart to use the original font preparation code.
+
 ## 0.27.0
 
 - `locality` looks up one entity section directly when the index contains at least 256 sections and the entire search fits in one section after applying the game's margins. Smaller indexes and wider searches keep the ordered traversal. Disable the option and restart to use the original lookup everywhere.

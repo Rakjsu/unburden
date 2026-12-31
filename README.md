@@ -10,6 +10,12 @@
 
 <a name="benchmarks"></a>
 
+### Font loading in 0.28.0
+
+On the client, sharing character lists during font preparation cut Unihex list builds from **nine to five**. In four launches, those calls allocated about **8.1 MiB** with the option enabled and **12.4 MiB** with it disabled. All seven font unions kept the same character counts and iteration order.
+
+The client reached the title screen in 12.73–13.08 seconds. We saw no consistent drop in peak process memory. These measurements cover a standalone development client with the default resources.
+
 ### Local entity queries in 0.27.0
 
 With 1,024 indexed sections, median section lookup time fell from **157 to 111 ns** and **160 to 112 ns** per query. Each batch used 4,096 boxes, including searches that crossed section boundaries. Both configurations visited the same number of sections.
@@ -95,6 +101,7 @@ Unburden disables the matching optimization when it detects FastSuite, Clumps, F
 |---|---|
 | Memory | Shares palette metadata, keeps uniform lighting compact and reuses temporary arrays. |
 | Terrain | Avoids repeated calculations for noise, caves, aquifers and biomes. |
+| Font loading | Shares character lists for the same Unihex provider during font preparation. |
 | Entity queries | Looks up one section directly when the search and its margins fit inside it and the index has at least 256 sections. |
 | Navigation | Checks known cells first and avoids a repeated foot check during ground path searches. |
 | Mob sensors | Reuses distances within a single scan and skips empty secondary job site searches for villagers. |
@@ -144,6 +151,7 @@ During development we opened and explored worlds in All the Mods 10, All the Mod
 
 | Version | Highlights |
 |---|---|
+| [0.28.0](https://github.com/Rakjsu/unburden/releases/tag/v0.28.0) | Unicode font loading on the client |
 | [0.27.0](https://github.com/Rakjsu/unburden/releases/tag/v0.27.0) | Local entity queries in larger worlds |
 | [0.26.0](https://github.com/Rakjsu/unburden/releases/tag/v0.26.0) | Ground pathfinding and repeated cell checks |
 | [0.25.0](https://github.com/Rakjsu/unburden/releases/tag/v0.25.0) | Distance sorting for crowded areas and villager job site checks |
@@ -158,7 +166,7 @@ During development we opened and explored worlds in All the Mods 10, All the Mod
 
 <img src="docs/page/sec-10.svg" width="880" alt="What we want to measure next">
 
-- How cold and warm starts affect load time and memory use.
+- How much memory models and textures retain after reloading resources.
 - Which operations still cause long autosaves under load.
 - Startup time and server performance with multiple players online.
 

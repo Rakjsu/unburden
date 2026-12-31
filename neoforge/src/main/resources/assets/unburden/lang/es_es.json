@@ -29,6 +29,8 @@
   "unburden.part.relight.about": "Evita solicitudes de redibujado repetidas al recibir datos de iluminación.",
   "unburden.part.sky": "Cielo y niebla",
   "unburden.part.sky.about": "Mezcla los colores de los biomas con menos objetos temporales por fotograma.",
+  "unburden.part.startup": "Carga de fuentes",
+  "unburden.part.startup.about": "Comparte listas de caracteres Unicode durante la preparación de fuentes y luego las libera.",
   "unburden.part.locality": "Búsqueda local de entidades",
   "unburden.part.locality.about": "Consulta la sección directamente cuando toda la búsqueda cabe en ella.",
   "unburden.part.routes": "Rutas terrestres",

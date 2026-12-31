@@ -24,6 +24,7 @@ public enum Part {
     HIDDEN("hidden", "client.Veil", "entityculling"),
     STATES("states", "StateHolderMixin", "ferritecore"),
     SHAPES("shapes", "BlockStateCacheMixin", "ferritecore"),
+    STARTUP("startup", "client.StartupFontMixin"),
     MODELS("models", "client.Model", "ferritecore"),
     ITEMS("items", "ItemComponentsMixin", "ferritecore"),
     EXPERIENCE("experience", "ExperienceOrbMixin", "clumps"),

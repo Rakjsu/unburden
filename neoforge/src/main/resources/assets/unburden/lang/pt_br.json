@@ -29,6 +29,8 @@
   "unburden.part.relight.about": "Evita avisos repetidos ao redesenhar as seções que receberam luz.",
   "unburden.part.sky": "Céu e neblina",
   "unburden.part.sky.about": "Mistura as cores dos biomas com menos objetos temporários por quadro.",
+  "unburden.part.startup": "Carregamento de fontes",
+  "unburden.part.startup.about": "Compartilha listas de caracteres Unicode durante a preparação das fontes e depois as libera.",
   "unburden.part.locality": "Busca local de entidades",
   "unburden.part.locality.about": "Consulta a seção diretamente quando toda a busca cabe nela.",
   "unburden.part.routes": "Rotas terrestres",
