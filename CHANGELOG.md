@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.25.0
+
+- `perception` measures each candidate's distance once when sorting ordinary lists of 64 to 2,048 nearby living entities. It keeps equal distances in their original order and checks full precision before changing the list. It does not reuse positions between scans.
+- `sites` skips the secondary job site search when a villager's profession has no matching block types and the search area is already loaded. A profession change still clears stale results. Farmers still scan for farmland.
+- The game controls scan intervals, visibility and target selection. Both options can be disabled separately. Restart after changing the settings.
+- With 500 or 1,000 candidates, median scan time fell by about 75–76% in isolated tests. At 100 candidates the results varied. The sorter reuses 32 KiB of numeric buffers per participating thread.
+
 ## 0.24.0
 
 - `wire` calculates redstone dust strength from the four neighboring positions on flat runs with no external power source. It reads live block states in one loaded chunk and keeps the game's update queue and notification order.

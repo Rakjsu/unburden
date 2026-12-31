@@ -18,6 +18,8 @@
     "VillagePoiMixin",
     "VillageStorageMixin",
     "HeatMixin",
+    "PerceptionMixin",
+    "SecondarySitesMixin",
     "WireStrengthMixin",
     "HopperOutputMixin",
     "PoiReadMixin",

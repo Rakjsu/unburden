@@ -10,6 +10,12 @@
 
 <a name="benchmarks"></a>
 
+### Mob sensors in 0.25.0
+
+With 1,000 nearby creatures, a villager's median scan time fell from **157.5 to 37.8 µs** and **157.3 to 37.2 µs** in two comparisons. At 100 candidates the second comparison was nearly even. Lists below 64 entries still use the original sort.
+
+We measured one observer scanning a fixed crowd, using 51 batches of 64 scans after warmup. These figures cover the sensor call only. The game still determines when mobs scan, what they see and how they react.
+
 ### Redstone dust in 0.24.0
 
 With 128 observer clocks driving flat dust lines, average server tick time fell from **5.80 to 3.83 ms** and **5.83 to 3.80 ms** in two comparisons. We measured 900 ticks after 300 warmup ticks per run on an uncapped test server, changing only `wire`.
@@ -77,6 +83,7 @@ Unburden disables the matching optimization when it detects FastSuite, Clumps, F
 |---|---|
 | Memory | Shares palette metadata, keeps uniform lighting compact and reuses temporary arrays. |
 | Terrain | Avoids repeated calculations for noise, caves, aquifers and biomes. |
+| Mob sensors | Reuses distances within a single scan and skips empty secondary job site searches for villagers. |
 | Entities | Filters distant neighbors and reduces repeated collision and navigation checks. |
 | Redstone | Reads neighboring dust directly on flat runs without external power. Leaves update scheduling to the game. |
 | Hoppers | Checks each stack’s actual limit before trying to push into full barrels, single chests and hoppers. Rechecks each attempt. |
@@ -123,6 +130,7 @@ During development we opened and explored worlds in All the Mods 10, All the Mod
 
 | Version | Highlights |
 |---|---|
+| [0.25.0](https://github.com/Rakjsu/unburden/releases/tag/v0.25.0) | Distance sorting for crowded areas and villager job site checks |
 | [0.24.0](https://github.com/Rakjsu/unburden/releases/tag/v0.24.0) | Faster signal checks on flat redstone dust lines |
 | [0.23.0](https://github.com/Rakjsu/unburden/releases/tag/v0.23.0) | Fewer failed hopper transfers into full inventories |
 | [0.22.0](https://github.com/Rakjsu/unburden/releases/tag/v0.22.0) | Earlier village data reads and temporary file preparation during autosaves |
@@ -134,7 +142,7 @@ During development we opened and explored worlds in All the Mods 10, All the Mod
 
 <img src="docs/page/sec-10.svg" width="880" alt="What we want to measure next">
 
-- How the cost of mob sensors changes in crowded areas.
+- How much time mobs spend finding paths around obstacles.
 - Which operations still cause long autosaves under load.
 - Startup time and server performance with multiple players online.
 
