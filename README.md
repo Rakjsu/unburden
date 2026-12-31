@@ -1,123 +1,131 @@
-<p align="center"><img src="docs/page/banner.png" width="880" alt="Unburden: the same game, less weight. NeoForge 1.21.1"></p>
+<p align="center"><img src="docs/page/banner.png" width="880" alt="Unburden. The same game. Less weight."></p>
 
-<p align="center">
-<a href="https://github.com/Rakjsu/unburden/releases/latest"><img src="docs/page/btn-download.png" width="210" alt="Download"></a>
-<a href="https://github.com/Rakjsu/unburden/issues"><img src="docs/page/btn-bugs.png" width="210" alt="Report a bug"></a>
-<a href="https://discord.gg/yPHehdCnrg"><img src="docs/page/btn-discord.png" width="210" alt="Discord"></a>
-</p>
+<p align="center"><a href="https://github.com/Rakjsu/unburden/releases/tag/v0.22.0"><img src="docs/page/download.svg" width="240" alt="Download 0.22.0"></a> <a href="https://github.com/Rakjsu/unburden/issues"><img src="docs/page/bugs.svg" width="240" alt="Report a bug"></a> <a href="https://discord.gg/yPHehdCnrg"><img src="docs/page/discord.svg" width="240" alt="Discord"></a></p>
 
-<p align="center"><b>An optimization mod for NeoForge 1.21.1. It uses less memory and skips work the game does for nothing.</b></p>
+<img src="docs/page/versions.svg" width="880" alt="Minecraft 1.21.1 • NeoForge 21.1.86+ • Java 21 • Unburden 0.22.0">
 
-It adds no blocks or items. Results stay the same as in the unmodified game, with one deliberate exception: experience orbs merge more, and the total you collect does not change.
+**Unburden** reduces memory use and repeated work when Minecraft loads chunks, checks nearby entities and searches for recipes. Install it on the client, the server or both. You can turn each optimization on or off separately.
 
-<img src="docs/page/head-jobs.png" width="880" alt="One mod, the job of several">
+[Benchmarks](#benchmarks) · [Mod coverage](#coverage) · [Installation](#install) · [Tests](#tests) · [Releases](#releases)
 
-| Part | What it does | Covers the job of |
+<a name="benchmarks"></a>
+
+<img src="docs/page/sec-1.svg" width="880" alt="Exploration and autosaves">
+
+When you return to a village, the server starts reading data about beds and workstations before it rebuilds saved chunks. During autosaves, it prepares an empty temporary file while saving players and chunks.
+
+<img src="docs/page/travel.svg" width="880" alt="Total time waiting for village data from 148.4 to 24.4 ms • Average time per autosave from 31.2 to 20.9 ms">
+
+**Test setup** · We ran two trips per configuration on an uncapped test server. Each trip covered 297 chunks and three return visits. We switched `poiread` and `autosave` on and off together and kept the other settings unchanged.
+
+> Saves can still cause pauses. During a separate integrity test with a build running in the background, one save took 179 ms. The server thread still writes world data and rotates the backup.
+
+<a name="performance"></a>
+
+<img src="docs/page/sec-2.svg" width="880" alt="Memory, recipes and structures">
+
+<img src="docs/page/performance.svg" width="880" alt="Memory use on a server with about 240 mods from 1977 to 1088 MB • Recipe lookup among 13,342 crafting recipes from 690 to 80 µs • Layout time for 226 structure types from 3240 to 1365 ms">
+
+FerriteCore used **1,118 MB** in the same memory test. In a separate test with 32,929 recipes in All the Mods 10 Aeronautics, lookup time dropped from about 2,700 to 145 µs.
+
+<img src="docs/page/sec-3.svg" width="880" alt="Behind the wall">
+
+<img src="docs/page/walls.png" width="880" alt="A solid wall on the left and the chests and cows hidden behind it on the right">
+
+We placed **840 chests and 160 cows** behind a wall to measure the effect of skipping hidden objects. With Sodium installed, enabling Unburden raised the frame rate from about **560 to 3,000 FPS** in this scene. We saw no measurable difference in open areas with few hidden objects.
+
+When visibility is uncertain, Unburden draws the object. Players, name tags, glowing mobs and leashes stay visible.
+
+<img src="docs/page/sec-4.svg" width="880" alt="Inside a busy base">
+
+<img src="docs/page/bases.svg" width="880" alt="32 redstone clocks from 2876 to 2124 µs • 160 cows from 3106 to 2608 µs">
+
+These figures average two runs. Some of the redstone savings came from reducing repeated work in The Aether and FallingTree. All benchmarks on this page come from one computer and cover different scenarios tested during development.
+
+<a name="coverage"></a>
+
+<img src="docs/page/sec-5.svg" width="880" alt="Which features does Unburden cover?">
+
+| Mod | Feature covered | Setting |
 |---|---|---|
-| `recipes` | Checks only the recipes that use an item you placed | FastSuite, FastFurnace, the recipe search of FastWorkbench |
-| `structures` | Lays out villages and other jigsaw structures faster, piece for piece the same | Structure Layout Optimizer |
-| `states` `shapes` `models` `items` | Keeps one copy of data the game stores many times | FerriteCore |
-| `hidden` | Skips mobs and block entities behind solid blocks | EntityCulling |
-| `footing` | Finds the block each mob stands on much faster | |
-| `collisions` | Stops checking obstacles once a purely vertical move is fully blocked | |
-| `sweep` | Checks for blocks in a moving entity's path on the server. Skips ordinary air and looks up each chunk once for small movements | |
-| `nearby` | Filters out distant entities before checking collisions and pushes in crowded server sections. Keeps the original order and checks each candidate's current bounds | |
-| `village` | Skips columns known to have no points of interest when villagers search for beds, bells and workstations | |
-| `heat` | Reuses the fire hazard check for each block state while mobs plan routes. Tag updates clear the saved results | |
-| `buffers` | Creates graphics resources for each chunk section layer on its first bind | Sodium, Embeddium |
-| `relight` | Groups overlapping redraw requests within each chunk lighting pass on the client | |
-| `sky` | Blends sky and fog colors with fewer temporary vectors per frame | |
-| `poiread` | Starts reading village points of interest as soon as a saved chunk has passed validation | |
-| `autosave` | Prepares an empty temporary file while the server saves players and chunks | |
-| `window` | Shares queued chunk work across server ticks to reduce long pauses during exploration | |
-| `inflate` | Reuses up to eight DEFLATE decompressors with region buffers enabled | |
-| `ioread` | Skips empty write requests after asynchronous region reads | |
-| `assembly` | Counts local block indices directly while rebuilding chunk sections | |
-| `nbtread` | Reads NBT long arrays in batches after the game's size checks | |
-| `rebuild` | Reuses decoded block states while loading each chunk | |
-| `biomeload` | Reuses decoded biome entries while loading each chunk | |
-| `deflate` | Speeds up DEFLATE region writes at the cost of potentially larger files | |
-| `sectors` | Reuses temporary memory for region reads and sizes write buffers based on recent chunks | |
-| `drain` | Counts pending unloads without walking the queue | |
-| `async` | Checks chunk queues for pending work without building a stream | |
-| `ticks` | Skips scanning scheduled block and fluid ticks while all are in the future | |
-| `packing` | Saves uniform block and biome palettes without expanding their indices | |
-| `guards` | Detects concurrent palette access with a separate lightweight guard per container | |
-| `partial` | Releases terrain noise caches after carving and trims initial tick indexes on unfinished chunks | |
-| `tasks` | Skips empty priorities and moves queued batches without copying them when possible | |
-| `resident` | Shares immutable palette metadata and starts event and tick indexes small | |
-| `lightstore` | Keeps fully lit sections compact, including during saves | |
-| `scratch` | Reuses small arrays for terrain density sums within each worker thread | |
-| `rules` | Checks immutable material and surface rules in order without allocating iterators | |
-| `surface` | Reuses a lazy biome lookup within each surface generation context | |
-| `tunnels` | Uses a local random generator for each cave tunnel | |
-| `aquifers` | Reuses nearby aquifer sites when pressure cannot affect the result | |
-| `noise` | Skips unnecessary coordinate wrapping in Perlin and blended terrain noise | |
-| `region` | Reuses the central chunk when a generation step requests its own input | |
-| `pacing` | Spreads background save checks over multiple ticks in large worlds | |
-| `heights` | Skips the block scan when the saved chunk already contains every required heightmap | |
-| `palettes` | Groups repeated block IDs when counting local palettes in chunk sections, preserving the game's count order | |
-| `unloads` | Fixes a freeze on "Saving worlds" when terrain was still loading | |
-| `notices` | Less repeated work on each block update, most of all in redstone. Also trims what The Aether and FallingTree repeat | |
-| `layers` | Finds much faster where to place plants and other features in the Nether and in some modded biomes | |
-| `islands` | Works out the shape of the End islands once per column. New End terrain took about a third less processor time | |
-| `experience` | Merges experience orbs and collects them in batches | Clumps |
-| `biomes` `tint` `ambience` | Less biome math in terrain, colors and ambient effects | |
+| FastSuite and FastFurnace | Crafting and furnace recipe lookup | `recipes` |
+| FastWorkbench | Recipe lookup only. The crafting screen and item handling remain separate | `recipes` |
+| FerriteCore | Shared data for block states, shapes, models and items | `states`, `shapes`, `models`, `items` |
+| EntityCulling | Skipping hidden entities and block entities | `hidden` |
+| Clumps | Merging and collecting experience orbs | `experience` |
+| Structure Layout Optimizer | Planning jigsaw structures such as villages | `structures` |
 
-**Already using one of those mods?** You can keep it. If FastSuite, Clumps, Structure Layout Optimizer, FerriteCore or EntityCulling is installed, the matching part turns itself off.
+Unburden disables the matching optimization when it detects FastSuite, Clumps, FerriteCore, EntityCulling or Structure Layout Optimizer. Merging experience orbs changes the number of orbs while preserving the total experience you collect.
 
-<img src="docs/page/head-walls.png" width="880" alt="Nothing drawn behind walls">
-<img src="docs/page/walls.png" width="880" alt="Left: a stone wall. Right: the chests and cows behind it, which the game still draws">
-<img src="docs/page/fps.png" width="880" alt="Sodium: about 560 fps. Sodium with Unburden: about 3,000 fps">
+**Lithium, ModernFix, Sodium and ImmediatelyFast** provide features beyond this list. We recommend keeping them if your pack uses them.
 
-This is a test scene built to show the effect. When in doubt, Unburden draws. Players, name tags, glowing mobs and leashes always show. With an Iris shader, shadows are left alone.
+<img src="docs/page/sec-6.svg" width="880" alt="Optimizations by area">
 
-<img src="docs/page/head-memory.png" width="880" alt="Less memory">
-<img src="docs/page/memory.png" width="880" alt="Without: 1,977 MB. With Unburden: 1,088 MB">
+| Area | What changes |
+|---|---|
+| Memory | Shares palette metadata, keeps uniform lighting compact and reuses temporary arrays. |
+| Terrain | Avoids repeated calculations for noise, caves, aquifers and biomes. |
+| Entities | Filters distant neighbors and reduces repeated collision and navigation checks. |
+| Server | Spreads queued chunk work across ticks and skips scans until a block or fluid tick is due. |
+| Storage | Reuses buffers and decompressors and speeds up palette reconstruction. Faster compression can produce larger region files. |
+| Client | Delays buffer creation until first use and groups overlapping lighting updates. |
 
-FerriteCore reached 1,118 MB in the same test. The saving grows with the number of mods. In a game with no other mods it was about 50 MB.
+<a name="install"></a>
 
-<img src="docs/page/head-recipes.png" width="880" alt="Instant recipe lookup">
-<img src="docs/page/recipes.png" width="880" alt="Without: 690 microseconds. With Unburden: 80 microseconds">
+<img src="docs/page/sec-7.svg" width="880" alt="Installation and settings">
 
-In All the Mods 10 Aeronautics, with 32,929 crafting recipes, it went from about 2,700 to 145 microseconds.
+1. Install Java 21 and NeoForge 21.1.86 or newer for Minecraft 1.21.1.
+2. Download the [latest JAR](https://github.com/Rakjsu/unburden/releases/latest) and put it in your `mods` folder.
+3. Start the game and open **Mods → Unburden → Config** to adjust individual settings.
 
-The game's own check still has the last word on every recipe, and the order is the game's, so two recipes with the same items give the result you would get without the mod.
+On a server, edit `config/unburden.properties`. Change one line at a time to compare results. Restart the game or server for the changes to take effect.
 
-<img src="docs/page/head-structures.png" width="880" alt="Same structures, built faster">
-<img src="docs/page/structures.png" width="880" alt="Without: 3,240 ms. With Unburden: 1,365 ms">
+```properties
+poiread=true
+autosave=true
+window=true
+```
 
-<img src="docs/page/head-bases.png" width="880" alt="Lighter bases">
-<img src="docs/page/bases.png" width="880" alt="32 redstone clocks: from 2,876 to 2,124 microseconds per tick. 160 cows: from 3,106 to 2,608">
+Players without Unburden can join a server that runs it. You can also use it on the client alone.
 
-New in 0.4.0. Part of the redstone gain comes from The Aether and FallingTree, which were in this pack. Without them it is smaller. Hoppers and furnaces barely registered in our tests, so they were left alone.
+<a name="tests"></a>
 
-<img src="docs/page/head-honest.png" width="880" alt="What to expect">
+<img src="docs/page/sec-8.svg" width="880" alt="How we tested this release">
 
-- **It will not raise your frame rate everywhere.** In an ordinary world, with nothing much hidden, we measured no difference. The gain shows in bases full of chests, machines and animals behind walls.
-- **It does not replace Sodium, Lithium, ModernFix or ImmediatelyFast.** It was tested next to them.
-- **All numbers come from one computer.** Yours will differ.
-- **Not tested yet:** a large modpack server with many players online. Two players on a test server worked, with the mod on both sides or only one.
+| Check | Result |
+|---|---|
+| Unit tests | 30 of 30 passed |
+| GameTests | 33 of 33 passed in each configuration |
+| Comparison with optimizations disabled | 24 matching result signatures |
+| Saved terrain | 891 chunk loads and 21,384 sections checked |
+| Village data | 297 lecterns placed, reloaded and removed |
+| World saves | Both `level.dat` and `level.dat_old` passed the read check |
 
-<img src="docs/page/head-install.png" width="880" alt="Install">
+During development we opened and explored worlds in All the Mods 10, All the Mods 10 Aeronautics, All the Mons, Infinity Legacy II, Techopolis 3 and The Pixelmon Modpack. We have yet to test a large server with many players online.
 
-1. Install NeoForge 21.1.86 or newer for Minecraft 1.21.1.
-2. Put the jar from [Releases](https://github.com/Rakjsu/unburden/releases/latest) in your `mods` folder.
+<a name="releases"></a>
 
-It works on the client, on the server or on both. Players without it can join a server that has it, and the other way around.
+<img src="docs/page/sec-9.svg" width="880" alt="Release history">
 
-**Opened and walked through in these modpacks**, replacing the mods it covers: All the Mods 10, All the Mods 10 Aeronautics, All the Mons, Infinity Legacy II, Techopolis 3 and The Pixelmon Modpack. Each one went from the menu to a new world, the Nether and the End, and back out.
+| Version | Highlights |
+|---|---|
+| [0.22.0](https://github.com/Rakjsu/unburden/releases/tag/v0.22.0) | Earlier village data reads and temporary file preparation during autosaves |
+| [0.21.0](https://github.com/Rakjsu/unburden/releases/tag/v0.21.0) | Time limits for queued chunk work between ticks |
+| [0.20.0](https://github.com/Rakjsu/unburden/releases/tag/v0.20.0) | Cumulative improvements to memory use, terrain, entities and storage |
+| [0.5.1](https://github.com/Rakjsu/unburden/releases/tag/v0.5.1) | Fix for the ModernFix memory warning |
 
-<img src="docs/page/head-settings.png" width="880" alt="Settings">
+[Full changelog](https://github.com/Rakjsu/unburden/blob/main/CHANGELOG.md) · [All releases](https://github.com/Rakjsu/unburden/releases)
 
-Open the mod list, pick Unburden and press Config. Each part says what it does and can be turned off, and the screen shows when another mod already does the job. Changes apply after restarting the game.
+<img src="docs/page/sec-10.svg" width="880" alt="What we want to measure next">
 
-On a server, edit `config/unburden.properties`: one line per part, `true` or `false`.
+- How hopper and inventory costs scale with farm size.
+- Which operations still cause long autosaves under load.
+- Startup time and server performance with multiple players online.
 
 <details>
 <summary><b>For mod authors</b></summary>
 
-Recipes that keep the game's own check are found by ingredient on their own. If yours has its own `matches`, it is always checked, one by one, so nothing breaks. To have it found by ingredient too, promise that `matches` only says yes when every non-empty ingredient from `getIngredients()` is in the input:
+Recipes that use the standard matching logic participate in ingredient lookup automatically. If your custom `matches` method always requires the listed ingredients, register the recipe class in your mod constructor.
 
 ```java
 if (ModList.get().isLoaded("unburden")) {
@@ -125,25 +133,19 @@ if (ModList.get().isLoaded("unburden")) {
 }
 ```
 
-Call it in your mod constructor. It covers that exact class, not its subclasses.
+Registration applies only to that exact class. Register subclasses separately.
 
 </details>
 
 <details>
 <summary><b>Build from source</b></summary>
 
-Java 21.
-
-```
-./gradlew build
-```
-
-The jar goes to `neoforge/build/libs`. The rules in `core` are plain Java and have their own tests: `./gradlew :core:test`.
+Run `./gradlew build` with JDK 21. The JAR goes to `neoforge/build/libs`. Run `./gradlew :core:test` to test the Java core.
 
 </details>
 
 ---
 
-All rights reserved: play with it and read the code, but please do not copy or re-upload it. See [LICENSE.md](LICENSE.md). Changes are listed in [CHANGELOG.md](CHANGELOG.md).
+<p align="center"><a href="https://github.com/Rakjsu/unburden/releases/tag/v0.22.0"><img src="docs/page/download.svg" width="240" alt="Download 0.22.0"></a> <a href="https://github.com/Rakjsu/unburden/issues"><img src="docs/page/bugs.svg" width="240" alt="Report a bug"></a> <a href="https://discord.gg/yPHehdCnrg"><img src="docs/page/discord.svg" width="240" alt="Discord"></a></p>
 
-Not affiliated with Mojang, Microsoft or the authors of the mods named here. Unburden contains none of their code.
+[License](https://github.com/Rakjsu/unburden/blob/main/LICENSE.md) · All rights reserved.
