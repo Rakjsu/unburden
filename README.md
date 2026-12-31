@@ -10,6 +10,12 @@
 
 <a name="benchmarks"></a>
 
+### Local entity queries in 0.27.0
+
+With 1,024 indexed sections, median section lookup time fell from **157 to 111 ns** and **160 to 112 ns** per query. Each batch used 4,096 boxes, including searches that crossed section boundaries. Both configurations visited the same number of sections.
+
+This measures section selection alone. In separate pens with 100, 500 and 1,000 cows, tick times showed no consistent improvement. Peak ticks were higher with the option enabled in the final comparison.
+
 ### Ground paths in 0.26.0
 
 For batches of 200 path requests, median search time fell by **33–39% on flat ground** and **8–21% in a fence maze**. Both runs produced the same paths with the options off and on, including after closing and reopening a passage.
@@ -89,6 +95,7 @@ Unburden disables the matching optimization when it detects FastSuite, Clumps, F
 |---|---|
 | Memory | Shares palette metadata, keeps uniform lighting compact and reuses temporary arrays. |
 | Terrain | Avoids repeated calculations for noise, caves, aquifers and biomes. |
+| Entity queries | Looks up one section directly when the search and its margins fit inside it and the index has at least 256 sections. |
 | Navigation | Checks known cells first and avoids a repeated foot check during ground path searches. |
 | Mob sensors | Reuses distances within a single scan and skips empty secondary job site searches for villagers. |
 | Entities | Filters distant neighbors and reduces repeated collision and navigation checks. |
@@ -137,6 +144,7 @@ During development we opened and explored worlds in All the Mods 10, All the Mod
 
 | Version | Highlights |
 |---|---|
+| [0.27.0](https://github.com/Rakjsu/unburden/releases/tag/v0.27.0) | Local entity queries in larger worlds |
 | [0.26.0](https://github.com/Rakjsu/unburden/releases/tag/v0.26.0) | Ground pathfinding and repeated cell checks |
 | [0.25.0](https://github.com/Rakjsu/unburden/releases/tag/v0.25.0) | Distance sorting for crowded areas and villager job site checks |
 | [0.24.0](https://github.com/Rakjsu/unburden/releases/tag/v0.24.0) | Faster signal checks on flat redstone dust lines |
@@ -150,7 +158,7 @@ During development we opened and explored worlds in All the Mods 10, All the Mod
 
 <img src="docs/page/sec-10.svg" width="880" alt="What we want to measure next">
 
-- How movement and collision costs change in dense crowds.
+- How cold and warm starts affect load time and memory use.
 - Which operations still cause long autosaves under load.
 - Startup time and server performance with multiple players online.
 

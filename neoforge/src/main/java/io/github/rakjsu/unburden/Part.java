@@ -67,6 +67,7 @@ public enum Part {
     HEIGHTS("heights", "ChunkHeightsMixin"),
     PALETTES("palettes", "ChunkPaletteMixin"),
     SWEEP("sweep", "BlockSweepMixin"),
+    LOCALITY("locality", "LocalSectionMixin"),
     NEARBY("nearby", "Nearby"),
     COLLISIONS("collisions", "CollisionsMixin"),
     NOTICES("notices", "Notice"),

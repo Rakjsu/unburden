@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.27.0
+
+- `locality` looks up one entity section directly when the index contains at least 256 sections and the entire search fits in one section after applying the game's margins. Smaller indexes and wider searches keep the ordered traversal. Disable the option and restart to use the original lookup everywhere.
+- In two isolated comparisons with 1,024 sections, median lookup time fell by 29–30%. Tests checked section order, hidden and empty sections, early stops, creature pushes and boat collisions.
+- Whole tick times varied in pens with 100, 500 and 1,000 cows. Peak ticks were higher with the option enabled in the final comparison. We did not establish a reduction in stutter.
+
 ## 0.26.0
 
 - `routes` reuses the first foot cell classification for the final open-space check in the same ground node scan. The evaluator keeps the last set of terrain types and the raw foot type. A new scan gets a new set.

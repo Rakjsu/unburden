@@ -29,6 +29,8 @@
   "unburden.part.relight.about": "收到区块光照数据时，减少重复的重绘请求。",
   "unburden.part.sky": "天空与雾",
   "unburden.part.sky.about": "混合生物群系颜色时，减少每帧创建的临时对象。",
+  "unburden.part.locality": "局部实体搜索",
+  "unburden.part.locality.about": "当整个搜索范围位于一个区段内时，直接查询该区段。",
   "unburden.part.routes": "地面路径",
   "unburden.part.routes.about": "在评估同一个路径节点时复用脚部方块的检查结果。",
   "unburden.part.routepos": "已检查的位置",

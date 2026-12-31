@@ -29,6 +29,8 @@
   "unburden.part.relight.about": "Skips duplicate redraw requests when chunk lighting arrives.",
   "unburden.part.sky": "Sky and fog",
   "unburden.part.sky.about": "Blends biome colors with fewer temporary objects per frame.",
+  "unburden.part.locality": "Local entity searches",
+  "unburden.part.locality.about": "Looks up a section directly when the entire search fits inside it.",
   "unburden.part.routes": "Walking routes",
   "unburden.part.routes.about": "Reuses the foot cell check within one ground node evaluation.",
   "unburden.part.routepos": "Known path cells",

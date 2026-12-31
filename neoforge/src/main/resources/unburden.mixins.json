@@ -68,6 +68,7 @@
     "ChunkHeightsMixin",
     "ChunkPaletteMixin",
     "BlockSweepMixin",
+    "LocalSectionMixin",
     "NearbySectionMixin",
     "NearbyEntityMixin",
     "CollisionsMixin",
