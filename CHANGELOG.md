@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.22.0
+
+- `poiread` overlaps the region read for village points of interest with the wait for saved chunk reconstruction. Up to 128 entries per storage can be waiting for use. Writes and section removals invalidate them. The server still checks the blocks and decodes the records.
+- `autosave` starts creating an empty temporary file at the beginning of an automatic save. If the file is late or unavailable, the game creates one as usual. The server still writes the world data, rotates the backup and publishes the file in order. Slow writes and renames can still stall a tick.
+- Each option can be disabled separately. Restart after changing the settings.
+
 ## 0.21.0
 
 - `window` limits how long the server keeps starting queued chunk tasks between ticks. It leaves pending tasks in order and lets synchronous loads finish. A large batch may take more ticks to complete.
