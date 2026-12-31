@@ -1,8 +1,8 @@
 <p align="center"><img src="docs/page/banner.png" width="880" alt="Unburden. The same game. Less weight."></p>
 
-<p align="center"><a href="https://github.com/Rakjsu/unburden/releases/tag/v0.22.0"><img src="docs/page/download.svg" width="240" alt="Download 0.22.0"></a> <a href="https://github.com/Rakjsu/unburden/issues"><img src="docs/page/bugs.svg" width="240" alt="Report a bug"></a> <a href="https://discord.gg/yPHehdCnrg"><img src="docs/page/discord.svg" width="240" alt="Discord"></a></p>
+<p align="center"><a href="https://github.com/Rakjsu/unburden/releases/latest"><img src="docs/page/download.svg" width="240" alt="Download"></a> <a href="https://github.com/Rakjsu/unburden/issues"><img src="docs/page/bugs.svg" width="240" alt="Report a bug"></a> <a href="https://discord.gg/yPHehdCnrg"><img src="docs/page/discord.svg" width="240" alt="Discord"></a></p>
 
-<img src="docs/page/versions.svg" width="880" alt="Minecraft 1.21.1 • NeoForge 21.1.86+ • Java 21 • Unburden 0.22.0">
+<img src="docs/page/versions.svg" width="880" alt="Minecraft 1.21.1 • NeoForge 21.1.86+ • Java 21 • Client and server">
 
 **Unburden** reduces memory use and repeated work when Minecraft loads chunks, checks nearby entities and searches for recipes. Install it on the client, the server or both. You can turn each optimization on or off separately.
 
@@ -146,6 +146,6 @@ Run `./gradlew build` with JDK 21. The JAR goes to `neoforge/build/libs`. Run `.
 
 ---
 
-<p align="center"><a href="https://github.com/Rakjsu/unburden/releases/tag/v0.22.0"><img src="docs/page/download.svg" width="240" alt="Download 0.22.0"></a> <a href="https://github.com/Rakjsu/unburden/issues"><img src="docs/page/bugs.svg" width="240" alt="Report a bug"></a> <a href="https://discord.gg/yPHehdCnrg"><img src="docs/page/discord.svg" width="240" alt="Discord"></a></p>
+<p align="center"><a href="https://github.com/Rakjsu/unburden/releases/latest"><img src="docs/page/download.svg" width="240" alt="Download"></a> <a href="https://github.com/Rakjsu/unburden/issues"><img src="docs/page/bugs.svg" width="240" alt="Report a bug"></a> <a href="https://discord.gg/yPHehdCnrg"><img src="docs/page/discord.svg" width="240" alt="Discord"></a></p>
 
 [License](https://github.com/Rakjsu/unburden/blob/main/LICENSE.md) · All rights reserved.
