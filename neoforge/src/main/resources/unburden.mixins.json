@@ -93,6 +93,8 @@
     "client.ModelMultiPartMixin",
     "client.ModelMultiPartBakedMixin",
     "client.ModelQuadAccessor",
+    "client.FaceListsMixin",
+    "client.MipmapsMixin",
     "client.StartupFontMixin",
     "client.ModelSimpleMixin",
     "client.ModelNameMixin"

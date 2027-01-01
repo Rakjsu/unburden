@@ -10,6 +10,12 @@
 
 <a name="benchmarks"></a>
 
+### Models and textures in 0.29.0
+
+After three resource reloads, Java heap usage after forced collection was **0.70 MiB lower** in one comparison and **0.42 MiB lower** in the other. We checked vertex data and texture pixels after each reload. The signatures matched with both options off and on.
+
+Generating four mipmap levels for a 256 × 256 test texture with a fully transparent region covering 75% of the image took **283–285 µs**, down from **508–511 µs**. Opaque results varied. Random alpha values made the same operation about 2–3% slower. Total reload time showed no consistent improvement.
+
 ### Font loading in 0.28.0
 
 On the client, sharing character lists during font preparation cut Unihex list builds from **nine to five**. In four launches, those calls allocated about **8.1 MiB** with the option enabled and **12.4 MiB** with it disabled. All seven font unions kept the same character counts and iteration order.
@@ -101,6 +107,7 @@ Unburden disables the matching optimization when it detects FastSuite, Clumps, F
 |---|---|
 | Memory | Shares palette metadata, keeps uniform lighting compact and reuses temporary arrays. |
 | Terrain | Avoids repeated calculations for noise, caves, aquifers and biomes. |
+| Models and textures | Trims spare space in small face lists and skips blending fully transparent groups of four pixels in mipmaps. |
 | Font loading | Shares character lists for the same Unihex provider during font preparation. |
 | Entity queries | Looks up one section directly when the search and its margins fit inside it and the index has at least 256 sections. |
 | Navigation | Checks known cells first and avoids a repeated foot check during ground path searches. |
@@ -151,6 +158,7 @@ During development we opened and explored worlds in All the Mods 10, All the Mod
 
 | Version | Highlights |
 |---|---|
+| [0.29.0](https://github.com/Rakjsu/unburden/releases/tag/v0.29.0) | Model face lists and transparent mipmaps |
 | [0.28.0](https://github.com/Rakjsu/unburden/releases/tag/v0.28.0) | Unicode font loading on the client |
 | [0.27.0](https://github.com/Rakjsu/unburden/releases/tag/v0.27.0) | Local entity queries in larger worlds |
 | [0.26.0](https://github.com/Rakjsu/unburden/releases/tag/v0.26.0) | Ground pathfinding and repeated cell checks |
@@ -166,7 +174,7 @@ During development we opened and explored worlds in All the Mods 10, All the Mod
 
 <img src="docs/page/sec-10.svg" width="880" alt="What we want to measure next">
 
-- How much memory models and textures retain after reloading resources.
+- How memory use and garbage collection pauses change during long sessions.
 - Which operations still cause long autosaves under load.
 - Startup time and server performance with multiple players online.
 

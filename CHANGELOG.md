@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.29.0
+
+- `facelists` trims unused capacity in small face lists when building simple models. Lists stay mutable and keep their identity and order.
+- `mipmaps` skips blending when all four pixels have zero alpha and the texture uses transparency-aware blending. The game still handles partial coverage. Both options are client-side and can be disabled separately. Restart after changing settings.
+- After three reloads with the default resources, heap usage after collection was 0.42–0.70 MiB lower in two comparisons. Model and texture signatures matched across reloads.
+- A test image with a large transparent area took about 44% less time to generate mipmaps. Random alpha values slowed the same operation by about 2–3%. We saw no consistent reduction in total reload time.
+
 ## 0.28.0
 
 - The client now builds the character list once per shared Unihex provider during font preparation. Each font keeps its own union and provider order. The font manager clears its lookup table when preparation completes, including on failure.
