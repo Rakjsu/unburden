@@ -2,8 +2,7 @@ package io.github.rakjsu.unburden.mixin.client;
 
 import io.github.rakjsu.unburden.TintVersion;
 import io.github.rakjsu.unburden.core.ColourWindow;
-import java.util.IdentityHashMap;
-import java.util.Map;
+import io.github.rakjsu.unburden.core.ColourWindows;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.core.BlockPos;
@@ -17,19 +16,14 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 /** A block's color is the average of its neighbors, and side-by-side blocks have almost the same neighbors: each one is computed only once. */
 @Mixin(ClientLevel.class)
 abstract class ClientLevelTintMixin {
-    @Unique private static final ThreadLocal<Map<ColorResolver, ColourWindow>> UNBURDEN_WINDOWS = ThreadLocal.withInitial(IdentityHashMap::new);
+    @Unique private static final ThreadLocal<ColourWindows> UNBURDEN_WINDOWS = ThreadLocal.withInitial(ColourWindows::new);
 
     @Inject(method = "calculateBlockTint", at = @At("HEAD"), cancellable = true)
     private void unburden$shareNeighbours(BlockPos pos, ColorResolver resolver, CallbackInfoReturnable<Integer> ci) {
         int radius = Minecraft.getInstance().options.biomeBlendRadius().get();
         if (radius == 0) return;
         ClientLevel level = (ClientLevel) (Object) this;
-        Map<ColorResolver, ColourWindow> windows = UNBURDEN_WINDOWS.get();
-        ColourWindow w = windows.get(resolver);
-        if (w == null) {
-            if (windows.size() >= 8) windows.clear();      // whoever creates one resolver per call must not fill up memory
-            windows.put(resolver, w = new ColourWindow());
-        }
+        ColourWindow w = UNBURDEN_WINDOWS.get().forResolver(level, resolver);
         w.at(TintVersion.now());
         int r = 0, g = 0, b = 0, y = pos.getY();
         BlockPos.MutableBlockPos at = new BlockPos.MutableBlockPos();

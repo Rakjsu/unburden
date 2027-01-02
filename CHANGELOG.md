@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.30.0
+
+- Fixed a crash when creating or opening a world with Lithium installed, present since 0.20.0. `guards` now stays off when Lithium, C2ME or Moonrise is installed.
+- Fixed world creation hanging with ModernFix installed, present since 0.20.0. `surface` now stays off when ModernFix is installed.
+- Fixed a client memory retention issue in `tint`. A color resolver that captured a world could keep it alive after disconnecting. The cache now uses weak references for both the world and its resolvers and discards previous entries on a world change.
+- In a targeted test on 0.29.0, the client retained both closed worlds after two cycles. With the fix, all five test worlds and their resolvers were collectible. Total client heap still grew across these cycles.
+- A separate server test reloaded 297 chunks 40 times and verified every saved marker. This short stress test does not establish stability over hours of play.
+
 ## 0.29.0
 
 - `facelists` trims unused capacity in small face lists when building simple models. Lists stay mutable and keep their identity and order.

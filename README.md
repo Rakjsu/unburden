@@ -10,6 +10,12 @@
 
 <a name="benchmarks"></a>
 
+### Closing worlds in 0.30.0
+
+A terrain color callback that references a world could keep it in memory after leaving the game. In a targeted test with that callback, **both closed worlds remained reachable** on 0.29.0. After the fix, all five closed worlds and callbacks were collected. Total client heap still grew, so this result applies only to the tracked objects.
+
+In a separate server stress test, 40 returns to the same region passed 11,880 saved block checks. After unloading, heap usage after collection went from 206.59 to 207.11 MiB. The longest tick interval during the returns was 73.18 ms.
+
 ### Models and textures in 0.29.0
 
 After three resource reloads, Java heap usage after forced collection was **0.70 MiB lower** in one comparison and **0.42 MiB lower** in the other. We checked vertex data and texture pixels after each reload. The signatures matched with both options off and on.
@@ -97,7 +103,7 @@ These figures average two runs. Some of the redstone savings came from reducing 
 | Clumps | Merging and collecting experience orbs | `experience` |
 | Structure Layout Optimizer | Planning jigsaw structures such as villages | `structures` |
 
-Unburden disables the matching optimization when it detects FastSuite, Clumps, FerriteCore, EntityCulling or Structure Layout Optimizer. Merging experience orbs changes the number of orbs while preserving the total experience you collect.
+Unburden disables the matching optimization when it detects FastSuite, Clumps, FerriteCore, EntityCulling or Structure Layout Optimizer. With Lithium, `guards` stays off. With ModernFix, `surface` stays off. Merging experience orbs changes the number of orbs while preserving the total experience you collect.
 
 **Lithium, ModernFix, Sodium and ImmediatelyFast** provide features beyond this list. We recommend keeping them if your pack uses them.
 
@@ -107,6 +113,7 @@ Unburden disables the matching optimization when it detects FastSuite, Clumps, F
 |---|---|
 | Memory | Shares palette metadata, keeps uniform lighting compact and reuses temporary arrays. |
 | Terrain | Avoids repeated calculations for noise, caves, aquifers and biomes. |
+| Terrain colors | Keeps a separate color cache for the current world on each thread. World and resolver references are weak. |
 | Models and textures | Trims spare space in small face lists and skips blending fully transparent groups of four pixels in mipmaps. |
 | Font loading | Shares character lists for the same Unihex provider during font preparation. |
 | Entity queries | Looks up one section directly when the search and its margins fit inside it and the index has at least 256 sections. |
@@ -158,6 +165,7 @@ During development we opened and explored worlds in All the Mods 10, All the Mod
 
 | Version | Highlights |
 |---|---|
+| [0.30.0](https://github.com/Rakjsu/unburden/releases/tag/v0.30.0) | Release closed worlds held by terrain color callbacks |
 | [0.29.0](https://github.com/Rakjsu/unburden/releases/tag/v0.29.0) | Model face lists and transparent mipmaps |
 | [0.28.0](https://github.com/Rakjsu/unburden/releases/tag/v0.28.0) | Unicode font loading on the client |
 | [0.27.0](https://github.com/Rakjsu/unburden/releases/tag/v0.27.0) | Local entity queries in larger worlds |
@@ -174,7 +182,7 @@ During development we opened and explored worlds in All the Mods 10, All the Mod
 
 <img src="docs/page/sec-10.svg" width="880" alt="What we want to measure next">
 
-- How memory use and garbage collection pauses change during long sessions.
+- How latency and throughput change as more players connect.
 - Which operations still cause long autosaves under load.
 - Startup time and server performance with multiple players online.
 

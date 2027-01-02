@@ -11,7 +11,7 @@ These are proposed milestones. Test results determine which changes ship. A vers
 | 0.27.0 | Entities and collisions (tested) | Movement, pushes and collision results under load. |
 | 0.28.0 | Startup (tested) | Cold and warm startup times and peak memory use. |
 | 0.29.0 | Models, textures and resources (tested) | Memory after resource reloads and visual consistency. |
-| 0.30.0 | Long sessions | Retained memory, garbage collection pauses and stability across world changes. |
+| 0.30.0 | Long sessions (world cycling tested) | Retained memory, garbage collection pauses and stability across world changes. |
 | 0.31.0 | Networking | Throughput, latency and correct synchronization with multiple players. |
 | 0.32.0 | Entities and particles | Frame times, visibility and visual effects. |
 | 0.33.0 | Terrain rendering | Chunk rebuild time, frame pacing and visual consistency. |
