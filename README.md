@@ -165,7 +165,7 @@ During development we opened and explored worlds in All the Mods 10, All the Mod
 
 | Version | Highlights |
 |---|---|
-| [0.30.0](https://github.com/Rakjsu/unburden/releases/tag/v0.30.0) | Release closed worlds held by terrain color callbacks |
+| [0.30.0](https://github.com/Rakjsu/unburden/releases/tag/v0.30.0) | Fixes for Lithium and ModernFix, and closed worlds held by terrain color callbacks |
 | [0.29.0](https://github.com/Rakjsu/unburden/releases/tag/v0.29.0) | Model face lists and transparent mipmaps |
 | [0.28.0](https://github.com/Rakjsu/unburden/releases/tag/v0.28.0) | Unicode font loading on the client |
 | [0.27.0](https://github.com/Rakjsu/unburden/releases/tag/v0.27.0) | Local entity queries in larger worlds |
